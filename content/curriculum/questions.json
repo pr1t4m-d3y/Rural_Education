@@ -1,0 +1,80 @@
+[
+  {
+    "id": "q_001",
+    "concept_id": "concept_q_003",
+    "stem": "Solve: x² - 5x + 6 = 0. What are the values of x?",
+    "options": [
+      {"id": "a", "text": "x = 2 and x = 3", "is_correct": true},
+      {"id": "b", "text": "x = -2 and x = -3", "is_correct": false, "misconception_id": "misc_001"},
+      {"id": "c", "text": "x = 5 and x = 6", "is_correct": false, "misconception_id": "misc_002"},
+      {"id": "d", "text": "x = 1 and x = 6", "is_correct": false, "misconception_id": "misc_003"}
+    ],
+    "difficulty": "medium",
+    "version": "1.0"
+  },
+  {
+    "id": "q_002",
+    "concept_id": "concept_q_003",
+    "stem": "Which of the following is a correct factorisation of x² + 7x + 12?",
+    "options": [
+      {"id": "a", "text": "(x + 3)(x + 4)", "is_correct": true},
+      {"id": "b", "text": "(x + 2)(x + 6)", "is_correct": false, "misconception_id": "misc_003"},
+      {"id": "c", "text": "(x - 3)(x - 4)", "is_correct": false, "misconception_id": "misc_001"},
+      {"id": "d", "text": "(x + 7)(x + 12)", "is_correct": false, "misconception_id": "misc_002"}
+    ],
+    "difficulty": "medium",
+    "version": "1.0"
+  },
+  {
+    "id": "q_003",
+    "concept_id": "concept_q_005",
+    "stem": "Using the quadratic formula, what are the roots of 2x² - 4x - 6 = 0?",
+    "options": [
+      {"id": "a", "text": "x = 3 and x = -1", "is_correct": true},
+      {"id": "b", "text": "x = -3 and x = 1", "is_correct": false, "misconception_id": "misc_001"},
+      {"id": "c", "text": "x = 2 and x = -3", "is_correct": false, "misconception_id": "misc_004"},
+      {"id": "d", "text": "x = 6 and x = -2", "is_correct": false, "misconception_id": "misc_002"}
+    ],
+    "difficulty": "hard",
+    "version": "1.0"
+  },
+  {
+    "id": "q_004",
+    "concept_id": "concept_q_006",
+    "stem": "For the equation x² - 4x + 4 = 0, what is the discriminant and what does it mean?",
+    "options": [
+      {"id": "a", "text": "D = 0, so it has one repeated real root", "is_correct": true},
+      {"id": "b", "text": "D = 16, so it has two different real roots", "is_correct": false, "misconception_id": "misc_005"},
+      {"id": "c", "text": "D = -16, so it has no real roots", "is_correct": false, "misconception_id": "misc_005"},
+      {"id": "d", "text": "D = 4, so it has two equal roots", "is_correct": false, "misconception_id": "misc_005"}
+    ],
+    "difficulty": "hard",
+    "version": "1.0"
+  },
+  {
+    "id": "q_005",
+    "concept_id": "concept_q_001",
+    "stem": "Which of the following is a quadratic equation?",
+    "options": [
+      {"id": "a", "text": "x² + 3x - 4 = 0", "is_correct": true},
+      {"id": "b", "text": "2x + 5 = 0", "is_correct": false, "misconception_id": "misc_006"},
+      {"id": "c", "text": "x³ - 2x = 0", "is_correct": false, "misconception_id": "misc_006"},
+      {"id": "d", "text": "√x + 1 = 0", "is_correct": false, "misconception_id": "misc_006"}
+    ],
+    "difficulty": "easy",
+    "version": "1.0"
+  },
+  {
+    "id": "q_006",
+    "concept_id": "concept_q_007",
+    "stem": "If α and β are roots of x² - 6x + 8 = 0, what is α + β?",
+    "options": [
+      {"id": "a", "text": "6", "is_correct": true},
+      {"id": "b", "text": "-6", "is_correct": false, "misconception_id": "misc_007"},
+      {"id": "c", "text": "8", "is_correct": false, "misconception_id": "misc_007"},
+      {"id": "d", "text": "-8", "is_correct": false, "misconception_id": "misc_007"}
+    ],
+    "difficulty": "medium",
+    "version": "1.0"
+  }
+]

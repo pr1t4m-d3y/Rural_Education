@@ -1,0 +1,74 @@
+[
+  {
+    "id": "tryit_tailor_01",
+    "career_family": "tailoring_design",
+    "title": "Design a Blouse Pattern",
+    "description": "You have 3 cloth pieces. Choose which combination fits a given blouse pattern and estimate the total cost.",
+    "tasks": [
+      {"id": "t1", "type": "select", "prompt": "Which cloth piece fits the sleeve area?", "options": ["Red cotton 0.5m", "Blue silk 0.3m", "White polyester 0.4m"], "correct": 0},
+      {"id": "t2", "type": "calculate", "prompt": "If 1m of cloth costs ₹80, how much for 2.5m?", "answer": 200, "hint": "Multiply the length by cost per metre"},
+      {"id": "t3", "type": "select", "prompt": "A customer wants border work. Which tool do you use?", "options": ["Scissors", "Embroidery needle & thread", "Measuring tape"], "correct": 1}
+    ],
+    "language": "en"
+  },
+  {
+    "id": "tryit_electrician_01",
+    "career_family": "electrician_technician",
+    "title": "Which Switch Lights Which Bulb?",
+    "description": "Study a simple circuit diagram and answer questions about which switch controls which bulb.",
+    "tasks": [
+      {"id": "t1", "type": "select", "prompt": "If Switch A is ON and Switch B is OFF, which bulbs light up?", "options": ["Bulb 1 only", "Bulb 2 only", "Both bulbs", "Neither"], "correct": 0},
+      {"id": "t2", "type": "select", "prompt": "A circuit is open. What happens?", "options": ["Current flows normally", "Current stops", "Bulb gets brighter", "Bulb explodes"], "correct": 1},
+      {"id": "t3", "type": "select", "prompt": "Which is safer when fixing a switch?", "options": ["Turn off the main switch first", "Work with gloves while power is on", "Use a wet cloth to clean wires"], "correct": 0}
+    ],
+    "language": "en"
+  },
+  {
+    "id": "tryit_agri_01",
+    "career_family": "agri_tech",
+    "title": "Choose the Right Crop",
+    "description": "Given soil type and rainfall information, pick the best crop for a farmer.",
+    "tasks": [
+      {"id": "t1", "type": "select", "prompt": "The soil is black cotton soil and rainfall is high. Which crop is best?", "options": ["Cotton", "Groundnut", "Millets"], "correct": 0},
+      {"id": "t2", "type": "select", "prompt": "Which season is best to plant paddy (rice)?", "options": ["Summer (April-June)", "Monsoon (July-Sept)", "Winter (Nov-Jan)"], "correct": 1},
+      {"id": "t3", "type": "calculate", "prompt": "A field is 10m × 12m. What is the area in square metres?", "answer": 120, "hint": "Area = length × breadth"}
+    ],
+    "language": "en"
+  },
+  {
+    "id": "tryit_healthcare_01",
+    "career_family": "healthcare_support",
+    "title": "Help Someone with a Fever",
+    "description": "Arrange the correct order of steps to help someone with a fever.",
+    "tasks": [
+      {"id": "t1", "type": "order", "prompt": "Put these steps in the right order:", "items": ["Give paracetamol if advised", "Check temperature with thermometer", "Keep the person in a cool room", "Call a doctor if fever is high"], "correct_order": [1, 2, 0, 3]},
+      {"id": "t2", "type": "select", "prompt": "A child has a temperature of 102°F. What should you do first?", "options": ["Give ice bath immediately", "Sponge with lukewarm water and call a doctor", "Give two tablets of paracetamol", "Nothing, it will get better"], "correct": 1},
+      {"id": "t3", "type": "select", "prompt": "What is universal hygiene in healthcare?", "options": ["Washing hands with soap", "Wearing expensive gloves", "Using perfume"], "correct": 0}
+    ],
+    "language": "en"
+  },
+  {
+    "id": "tryit_retail_01",
+    "career_family": "retail_business",
+    "title": "Give the Right Change",
+    "description": "A customer buys items. Calculate how much change to return.",
+    "tasks": [
+      {"id": "t1", "type": "calculate", "prompt": "Customer buys items worth ₹73. They give ₹100. How much change?", "answer": 27, "hint": "Change = Amount given - Total bill"},
+      {"id": "t2", "type": "select", "prompt": "You buy something for ₹50 and sell it for ₹65. What is your profit?", "options": ["₹5", "₹15", "₹50", "₹65"], "correct": 1},
+      {"id": "t3", "type": "select", "prompt": "Which price helps you sell more AND make profit?", "options": ["₹100 (cost was ₹60)", "₹60 (cost was ₹60)", "₹40 (cost was ₹60)"], "correct": 0}
+    ],
+    "language": "en"
+  },
+  {
+    "id": "tryit_teaching_01",
+    "career_family": "teaching_communication",
+    "title": "Explain a Simple Idea in 20 Seconds",
+    "description": "Choose the best explanation of a simple concept for a younger student.",
+    "tasks": [
+      {"id": "t1", "type": "select", "prompt": "How would you explain 'fractions' to a 7-year-old?", "options": ["A fraction is a/b where a and b are integers and b≠0", "If you cut a chapati into 4 equal parts, each part is 1/4 of the whole chapati", "Fractions are numbers between 0 and 1"], "correct": 1},
+      {"id": "t2", "type": "select", "prompt": "A student is confused and upset. What do you do first?", "options": ["Scold them for not understanding", "Ask them to explain where they got confused", "Tell them to study harder at home"], "correct": 1},
+      {"id": "t3", "type": "select", "prompt": "Which teaching material works best for low-literacy students?", "options": ["Dense textbook with no pictures", "Pictures, diagrams and hands-on activities", "Long written notes"], "correct": 1}
+    ],
+    "language": "en"
+  }
+]

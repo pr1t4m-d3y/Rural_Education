@@ -1,0 +1,93 @@
+[
+  {
+    "id": "misc_001",
+    "concept_id": "concept_q_003",
+    "question_id": "q_001",
+    "option_index": 1,
+    "description": "Sign error in roots — student negated the root values",
+    "feedback": {
+      "en": "This often happens when you flip the signs. If (x-2)(x-3)=0, then x=2 or x=3 (positive), not negative. Try substituting x=2 into the original equation to check!",
+      "ta": "இது அடிக்கடி நேர்த்தகவின் பிழையால் நடக்கும். (x-2)(x-3)=0 எனில் x=2 அல்லது x=3 ஆகும்."
+    },
+    "example": "Check: If x=2, then (2)²-5(2)+6 = 4-10+6 = 0 ✓",
+    "audio_ref": "audio/en/misconceptions/misc_001.opus"
+  },
+  {
+    "id": "misc_002",
+    "concept_id": "concept_q_003",
+    "question_id": "q_001",
+    "option_index": 2,
+    "description": "Read coefficients as roots (confusion between coefficients and solutions)",
+    "feedback": {
+      "en": "The numbers 5 and 6 in x²-5x+6=0 are COEFFICIENTS, not the answers! The roots are found by factoring. Try: which two numbers multiply to 6 AND add to 5?",
+      "ta": "5 மற்றும் 6 என்பது குணகங்கள், விடைகள் அல்ல! எந்த இரண்டு எண்கள் 6 ஐ பெருக்கி 5 ஐ கூட்டும்?"
+    },
+    "example": "2 × 3 = 6 and 2 + 3 = 5. So roots are x=2 and x=3.",
+    "audio_ref": "audio/en/misconceptions/misc_002.opus"
+  },
+  {
+    "id": "misc_003",
+    "concept_id": "concept_q_003",
+    "question_id": "q_001",
+    "option_index": 3,
+    "description": "Factor pair found but sum not verified",
+    "feedback": {
+      "en": "1 and 6 do multiply to 6, but do they add to 5? 1+6=7, not 5! You need BOTH conditions: product = constant term, sum = coefficient of x.",
+      "ta": "1×6=6 ஆகும், ஆனால் 1+6=7≠5. இரண்டு நிபந்தனைகளும் பூர்த்தியாக வேண்டும்!"
+    },
+    "example": "For x²-5x+6: Need pairs of 6: (1,6)→sum 7, (2,3)→sum 5 ✓",
+    "audio_ref": "audio/en/misconceptions/misc_003.opus"
+  },
+  {
+    "id": "misc_004",
+    "concept_id": "concept_q_005",
+    "question_id": "q_003",
+    "option_index": 2,
+    "description": "Error in applying quadratic formula — wrong substitution of b",
+    "feedback": {
+      "en": "Be careful with the sign of b in the formula! For 2x²-4x-6=0, a=2, b=-4, c=-6. The formula uses -b, so -(-4)=+4. Let's redo it step by step.",
+      "ta": "சூத்திரத்தில் b இன் குறி கவனமாக வைக்கவும். b=-4 எனில் -b=+4 ஆகும்."
+    },
+    "example": "x = (-(-4) ± √(16+48)) / 4 = (4 ± 8) / 4 → x=3 or x=-1",
+    "audio_ref": "audio/en/misconceptions/misc_004.opus"
+  },
+  {
+    "id": "misc_005",
+    "concept_id": "concept_q_006",
+    "question_id": "q_004",
+    "option_index": 1,
+    "description": "Incorrect discriminant calculation — not using b²-4ac",
+    "feedback": {
+      "en": "Discriminant D = b² - 4ac (not just b or 4ac alone!). For x²-4x+4: a=1, b=-4, c=4. So D = (-4)² - 4(1)(4) = 16 - 16 = 0.",
+      "ta": "D = b² - 4ac என்ற சூத்திரம் முழுவதையும் பயன்படுத்தவும். D = 16 - 16 = 0."
+    },
+    "example": "D=0 means the equation has exactly ONE repeated root: x = -b/2a = 4/2 = 2",
+    "audio_ref": "audio/en/misconceptions/misc_005.opus"
+  },
+  {
+    "id": "misc_006",
+    "concept_id": "concept_q_001",
+    "question_id": "q_005",
+    "option_index": 1,
+    "description": "Cannot identify the degree of a polynomial equation",
+    "feedback": {
+      "en": "A quadratic equation has the highest power of x as 2 (x²). A linear equation has power 1 (just x). A cubic has power 3 (x³). Look for the HIGHEST power!",
+      "ta": "இருபடி சமன்பாடு என்பது x² இன் மிக உயர்ந்த படி கொண்டது. சாய்வு (x) மட்டுமே இருந்தால் அது நேரியல் சமன்பாடு."
+    },
+    "example": "Quadratic: ax²+bx+c=0 where a≠0. The key is the x² term!",
+    "audio_ref": "audio/en/misconceptions/misc_006.opus"
+  },
+  {
+    "id": "misc_007",
+    "concept_id": "concept_q_007",
+    "question_id": "q_006",
+    "option_index": 1,
+    "description": "Confused sum and product of roots, or applied wrong sign",
+    "feedback": {
+      "en": "For ax²+bx+c=0: Sum of roots α+β = -b/a, Product αβ = c/a. For x²-6x+8: Sum = -(-6)/1 = 6. Remember: sum uses -b, not b!",
+      "ta": "α+β = -b/a மற்றும் αβ = c/a. x²-6x+8=0 க்கு: கூடுதல் = -(-6)/1 = 6."
+    },
+    "example": "Verify: roots are 2 and 4. Sum = 2+4=6 ✓, Product = 2×4=8 ✓",
+    "audio_ref": "audio/en/misconceptions/misc_007.opus"
+  }
+]

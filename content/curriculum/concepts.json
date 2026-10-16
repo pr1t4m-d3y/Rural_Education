@@ -1,0 +1,66 @@
+[
+  {
+    "id": "concept_q_001",
+    "subject": "mathematics",
+    "chapter": "quadratic_equations",
+    "prereqs": [],
+    "name_en": "What is a Quadratic Equation?",
+    "name_ta": "இருபடி சமன்பாடு என்றால் என்ன?"
+  },
+  {
+    "id": "concept_q_002",
+    "subject": "mathematics",
+    "chapter": "quadratic_equations",
+    "prereqs": ["concept_q_001"],
+    "name_en": "Standard Form and Coefficients",
+    "name_ta": "நிலையான வடிவம் மற்றும் குணகங்கள்"
+  },
+  {
+    "id": "concept_q_003",
+    "subject": "mathematics",
+    "chapter": "quadratic_equations",
+    "prereqs": ["concept_q_002"],
+    "name_en": "Factorisation Method",
+    "name_ta": "காரணிப்படுத்தல் முறை"
+  },
+  {
+    "id": "concept_q_004",
+    "subject": "mathematics",
+    "chapter": "quadratic_equations",
+    "prereqs": ["concept_q_002"],
+    "name_en": "Completing the Square",
+    "name_ta": "வர்க்கம் பூர்த்தி செய்தல்"
+  },
+  {
+    "id": "concept_q_005",
+    "subject": "mathematics",
+    "chapter": "quadratic_equations",
+    "prereqs": ["concept_q_004"],
+    "name_en": "Quadratic Formula",
+    "name_ta": "இருபடி சூத்திரம்"
+  },
+  {
+    "id": "concept_q_006",
+    "subject": "mathematics",
+    "chapter": "quadratic_equations",
+    "prereqs": ["concept_q_003", "concept_q_005"],
+    "name_en": "Nature of Roots (Discriminant)",
+    "name_ta": "மூலங்களின் இயல்பு (Discriminant)"
+  },
+  {
+    "id": "concept_q_007",
+    "subject": "mathematics",
+    "chapter": "quadratic_equations",
+    "prereqs": ["concept_q_006"],
+    "name_en": "Sum and Product of Roots",
+    "name_ta": "மூலங்களின் கூடுதல் மற்றும் பெருக்கல்"
+  },
+  {
+    "id": "concept_q_008",
+    "subject": "mathematics",
+    "chapter": "quadratic_equations",
+    "prereqs": ["concept_q_005"],
+    "name_en": "Word Problems using Quadratic Equations",
+    "name_ta": "இருபடி சமன்பாடுகளைப் பயன்படுத்திய சொல் கணக்குகள்"
+  }
+]
