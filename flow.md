@@ -265,3 +265,25 @@ graph TD
   * Inputs: `studentId`, `moduleId`.
   * State: Available quota from verified CSR partner pool; student verified as government/aided school student.
 
+
+---
+
+## Update: PRD-aligned app flows (app/src)
+
+### `speak(text, id)` (`voice.ts`)
+Reads English text aloud in `useStore.lang`. English: device TTS (with pronunciation dictionary). Other: cache or bundled Tamil, else online translation (4 s timeout, cached), then device TTS `xx-IN`; on any failure English plays and a toast says why. `speakGreeting()` speaks the language's own greeting offline so a student can choose by ear.
+
+### `installPack(code)` (`packs.ts`)
+Translates every speakable string (lessons, questions, feedback, career guardian text, try-it prompts, class lessons) once, stores in `tcache`, marks the pack installed. Audio then works offline.
+
+### Guided talk (`Discover.tsx`, `talk.ts`)
+`PROMPTS[0..6]` -> picks saved on each tap in `PData.talk` (resumable) -> `Review` builds `Signals` -> `rankCareers()` -> cards with reasons. Free text runs `detectDistress()` first and is never stored if it fires.
+
+### Consent-gated sync (`sync.ts`)
+`syncBlocked(profile)` = withdrawn, or under 18 without verified consent. `syncNow()` posts up to 50 outbox ops to `/v1/sync`; failure shows "Saved on your phone". No server is running in this build, so nothing has synced.
+
+### Classes (`Classes.tsx`, `Teacher.tsx`)
+Teacher creates a class (6-char code). A student profile joins with the code. Teacher taps "Guardian form received" -> `profile.consent = verified` with teacher id and time. Only consented students appear in the heatmap, misconception list, flags and recommendations. Recommendations reach the student's Home, where they accept or decline.
+
+### `rankCareers()` fix
+Diversity slots used object identity, so one career could fill all 5 slots; now de-duplicated by `career.id`.

@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Vazhi",
+    "slug": "vazhi-app",
+    "version": "1.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": false,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "org.vazhi.app"
+    },
+    "android": {
+      "package": "org.vazhi.app"
+    },
+    "plugins": [
+      "expo-asset",
+      "expo-font",
+      "expo-secure-store"
+    ]
+  }
+}

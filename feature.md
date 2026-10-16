@@ -114,3 +114,34 @@ Status conventions: `Planned` | `Active` | `Changed` | `Deprecated`
 | **INF1: Dual-SQLite Database Architecture** | Active | Isolates read-only versioned `content.db` (FTS5 search, syllabus, careers) from read-write WAL-mode `user.db` (profiles, attempts, mastery, outbox). | `app/src/db/database.ts`, `content/compiler.py` |
 | **INF2: Idempotent ULID Sync Client & Server** | Active | Batched background sync engine executing client operations idempotently with ULIDs, server hybrid logical clocks, and delta manifest downloads. | `app/src/sync/syncEngine.ts`, `api/app/routers/sync.py` |
 | **INF3: Grounded AI Gateway & RAG Service** | Active | Pluggable LLM adapter (Groq / Sarvam / Gemini / Ollama) with strict JSON schema validation, PII scrubbing, RAG citations, and distress keyword safeguards. | `api/app/routers/ai.py`, `api/app/services/ai_gateway.py` |
+
+---
+
+## Changelog: PRD-aligned English-first rebuild (app/)
+
+Status here is honest: **Built** works in the app today (checked on the Android emulator unless noted), **Partial** has a stand-in, **Not built** is still open.
+
+| PRD feature | Status | What is in `app/` |
+|---|---|---|
+| F1 Onboarding, language | Built | English UI only. Tap a language to hear its greeting (works offline). Voice pack download per language (`PackCard.tsx`, `packs.ts`) pre-translates 174 lines once online, then audio works offline. Voice-first or text-first, private mode. Bundled APK pack: Not built. |
+| F2 Shared profiles | Built | Avatars, optional PIN (hashed), 3-min idle and 5-min background auto-lock, 5-try lockout, forgot PIN via class code, 6-profile warning, delete. Income and category are stored in expo-secure-store (Android Keystore). |
+| F3 Consent | Partial | Under-18 profiles upload nothing until consent (`sync.ts`); Home says what is waiting. Teacher records the guardian form in the roster (school-assisted route). Guardian can withdraw, which stops sync and schedules deletion. Token and OTP routes: Not built. |
+| F4 Roles | Partial | Student, peer tutor, teacher chosen locally with UDISE code. No server approval or OTP. |
+| F5 TTS layers | Partial | Offline Tamil lines, cached translations, device TTS, English fallback with toast, pronunciation dictionary, 4 s timeout. Pre-generated Opus audio and a voice proxy: Not built. |
+| F6 STT | Not built | No microphone input; every step has tap options. |
+| F8 Guided talk | Built | 7 prompts, resumes after the app is killed, "this is what I understood" review with edit, three separate signals, free-text career with nearest match, distress words stop the flow and show helplines without saving. Free LLM mode: Not built. |
+| F9 Matching | Built | Weights in config, diversity slots, top-3 reasons, honest note, nearby alternative, "None of these", low-confidence label. |
+| F10 Try-it | Built | 6 families, tip and one retry, reaction outweighs score. |
+| F11 Pathway | Partial | Next 3 steps with "see full path". "I already know this" check: Not built. |
+| F12/F16/F17/F18/F19 Opportunities | Built | 3-valued eligibility with unknown allowed, asks on tap with audio reason and "ask your guardian", stale badge, closed items greyed, checklist with how-to text, applied date, guardian audio, Today list. Exact alarms and notifications: Not built (in-app Today list only). |
+| F13 Learn loop | Built | 8 concepts, 16 questions, every wrong option has its own tag, feedback and example, guess nudge, similar-question retry, alternate explanation after 3 misses. PRD target of about 40 questions: not met. |
+| F14 Revise | Built | Below-mastery concepts in prerequisite order. |
+| F21 Stuck? | Built | 4 tiers: explain again, ask my teacher (class-scoped), find a class (or ask for one), AI with 8 s timeout and official-link fallback. Voice-note doubts: Not built. |
+| F22-F24 Classes, builder | Partial | Find, enrol, sample, selective download, data-saver, test-mode guardian payment, player, quiz, report. Builder is text-based with checks; audio recording, AI drafting and public review: Not built. |
+| F29-F31 Teacher | Built | Class code, roster, consent attest, heatmap with shape and number, top misconceptions, who may need help, strength flags with reasons, endorsements, recommendations the student can decline. Runs from the local profiles on the phone. CSV import, QR code: Not built. |
+| F32 Group session | Not built | |
+| F34, F35 Partners, mentors | Not built | |
+| F36 Door Card | Built | Student chooses skills to show, endorsements, expiry and revoke. Shared as text only; no hosted link. |
+| F38 Guardian card | Built | "Play for my guardian" on every career, built only from record fields. |
+| F39 UI rules | Partial | Icons and speaker on core path, large targets, sticky single primary button. System font scale 200% not verified. |
+| INF1/INF2 | Partial | Local JSON store plus append-only outbox with stable op ids. SQLite and a live server sync were not tested. |

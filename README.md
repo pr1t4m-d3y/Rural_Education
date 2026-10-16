@@ -35,14 +35,14 @@ Make sure the following software is installed on your computer:
 ---
 
 ### Step 2: Install Mobile App Dependencies
-Open a terminal in the unzipped project folder:
+Open a terminal in the cloned repository folder:
 
 ```bash
 cd app
 npm install
 ```
 
-> **Note**: This installs Expo, React Native, SQLite (`expo-sqlite`), Audio (`expo-av`), and UI libraries.
+> **Note**: Uses lightweight Expo SDK 51, React Native 0.74, Zustand, and Expo Audio/Speech modules.
 
 ---
 
@@ -57,10 +57,11 @@ npm run android
 
 **What happens next**:
 - Expo CLI bundles the project.
-- It automatically installs the **Expo Go** application on your emulator (if not already installed).
-- The Vazhi app opens automatically on your emulator screen!
+- It will automatically install **Expo Go** on your emulator (if not already installed).
+- The Vazhi app opens directly on your emulator screen!
 
-> 💡 **Tip**: If Expo asks to install Expo Go, press `y` in the terminal to allow it. Once installed, the app will launch directly.
+> 💡 **Tip**: If Expo prompts to install Expo Go on the emulator, press `y` in the terminal.
+> 💡 **Tip 2**: To run with an interactive terminal menu or QR code, simply run `npx expo start`.
 
 ---
 

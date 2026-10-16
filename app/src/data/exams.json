@@ -1,0 +1,63 @@
+[
+  {
+    "id": "exam_trust_01",
+    "name": "Tamil Nadu Rural Students Talent Search Examination (TRUST)",
+    "conducting_body": "Directorate of Government Examinations, Tamil Nadu",
+    "target_class": 9,
+    "eligible_criteria": {
+      "min_class": 9,
+      "max_class": 9,
+      "school_type": "rural_government_or_aided",
+      "parent_annual_income_max": 100000
+    },
+    "scholarship_amount": "₹1,000 per annum for 4 years (Class 9 to 12)",
+    "official_url": "https://www.dge.tn.gov.in",
+    "exam_month": "September",
+    "verified": true
+  },
+  {
+    "id": "exam_nmms_01",
+    "name": "National Means-cum-Merit Scholarship Scheme (NMMSS)",
+    "conducting_body": "Department of School Education & Literacy, MoE",
+    "target_class": 8,
+    "eligible_criteria": {
+      "min_class": 8,
+      "max_class": 8,
+      "school_type": "government_local_body_aided",
+      "parent_annual_income_max": 350000
+    },
+    "scholarship_amount": "₹12,000 per annum (₹1,000/month) for Classes 9 to 12",
+    "official_url": "https://scholarships.gov.in",
+    "exam_month": "November",
+    "verified": true
+  },
+  {
+    "id": "exam_poly_01",
+    "name": "Tamil Nadu Government Polytechnic Lateral & Regular Admission",
+    "conducting_body": "Directorate of Technical Education (DOTE), TN",
+    "target_class": 10,
+    "eligible_criteria": {
+      "min_class": 10,
+      "max_class": 12,
+      "min_marks_maths_science": 35
+    },
+    "scholarship_amount": "Zero tuition fee for rural government school girl students + free laptop scheme",
+    "official_url": "https://www.tndte.gov.in",
+    "exam_month": "May",
+    "verified": true
+  },
+  {
+    "id": "exam_iti_01",
+    "name": "Government Industrial Training Institute (ITI) Admissions",
+    "conducting_body": "Department of Employment & Training, TN",
+    "target_class": 10,
+    "eligible_criteria": {
+      "min_class": 8,
+      "max_class": 12
+    },
+    "scholarship_amount": "Free training + ₹750/month stipend + free bicycle, bus pass & tool kit",
+    "official_url": "https://skilltraining.tn.gov.in",
+    "exam_month": "June",
+    "verified": true
+  }
+]
