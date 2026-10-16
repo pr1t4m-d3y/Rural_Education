@@ -1,67 +1,9 @@
-# Archives
-*.zip
-*.tar.gz
-*.rar
-
-# Dependencies
-node_modules/
-
-.pnp
-.pnp.js
-
-# Testing
-coverage/
-
-# Expo
-.expo/
-dist/
-web-build/
-
-# Native
-*.orig.*
-*.jks
-*.p8
-*.p12
-*.key
-*.mobileprovision
-
-# Metro
-.metro-health-check*
-
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-env/
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-.env
-.venv
-venv/
-ENV/
-
-# macOS
-.DS_Store
-.AppleDouble
-.LSOverride
-
-# IDE
+server/.venv/
+server/models/
+server/vazhi.db*
+server/__pycache__/
+**/__pycache__/
+app/node_modules/
+app/.expo/
+_old_app/
 .idea/
-.vscode/
-*.swp
-*.swo

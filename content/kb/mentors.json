@@ -1,0 +1,104 @@
+[
+ {
+  "id": "men_01",
+  "name": "Selvi M. (demo)",
+  "field": "Electrical contractor",
+  "languages": [
+   "Tamil",
+   "English"
+  ],
+  "bio": "ITI Electrician who now runs a 6-person wiring business.",
+  "availability": "Saturday 4-5 pm, group session",
+  "families": [
+   "electrician_technician",
+   "solar_technician",
+   "ev_technician"
+  ],
+  "demo": true
+ },
+ {
+  "id": "men_02",
+  "name": "Priya R. (demo)",
+  "field": "Staff nurse",
+  "languages": [
+   "Tamil",
+   "English"
+  ],
+  "bio": "First-generation nurse from a farming family.",
+  "availability": "Sunday 11 am, group session",
+  "families": [
+   "healthcare_support",
+   "nursing",
+   "pharmacy",
+   "lab_technician"
+  ],
+  "demo": true
+ },
+ {
+  "id": "men_03",
+  "name": "Karthik S. (demo)",
+  "field": "Software developer",
+  "languages": [
+   "English",
+   "Tamil"
+  ],
+  "bio": "Learned coding with free online courses after a government school.",
+  "availability": "Second Saturday, group session",
+  "families": [
+   "software_tech",
+   "data_support",
+   "graphic_designer"
+  ],
+  "demo": true
+ },
+ {
+  "id": "men_04",
+  "name": "Arul K. (demo)",
+  "field": "Dairy and farm entrepreneur",
+  "languages": [
+   "Tamil"
+  ],
+  "bio": "Started with 2 cows, now supplies milk to 3 villages.",
+  "availability": "Weekday evening, group session",
+  "families": [
+   "agri_tech",
+   "dairy_entrepreneur",
+   "drone_pilot"
+  ],
+  "demo": true
+ },
+ {
+  "id": "men_05",
+  "name": "Fathima B. (demo)",
+  "field": "Boutique owner",
+  "languages": [
+   "Tamil",
+   "English"
+  ],
+  "bio": "Learned tailoring in a Skill India course and now employs 4 women.",
+  "availability": "Saturday morning, group session",
+  "families": [
+   "tailoring_design",
+   "artisan",
+   "beautician_wellness"
+  ],
+  "demo": true
+ },
+ {
+  "id": "men_06",
+  "name": "Ramesh T. (demo)",
+  "field": "Government clerk (TNPSC)",
+  "languages": [
+   "Tamil",
+   "English"
+  ],
+  "bio": "Cleared Group 4 after Class 10 and studied further while working.",
+  "availability": "First Sunday, group session",
+  "families": [
+   "civil_services",
+   "defence_police",
+   "accounts_assistant"
+  ],
+  "demo": true
+ }
+]

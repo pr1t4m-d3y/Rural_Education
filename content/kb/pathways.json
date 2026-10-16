@@ -1,0 +1,1020 @@
+[
+ {
+  "id": "pathway_001",
+  "career_id": "career_001",
+  "route_name": "Agricultural Diploma Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Finish Class 10",
+    "description": "Pass Class 10. Most trades and diplomas start from here.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "Agricultural Diploma (Polytechnic)",
+    "description": "2-year diploma at a state agricultural polytechnic. Low fees.",
+    "duration_months": 24,
+    "cost_inr": 10000,
+    "links": [
+     "https://www.tngptc.in"
+    ]
+   },
+   {
+    "step": 3,
+    "title": "Field Technician Training (NAPS)",
+    "description": "Work at a farm or agri firm with a monthly stipend.",
+    "duration_months": 12,
+    "cost_inr": 0,
+    "links": [
+     "https://www.apprenticeshipindia.gov.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_002",
+  "career_id": "career_001",
+  "route_name": "Free Farm Skills Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Join a KVK short course",
+    "description": "Free short courses on crops, soil and drip irrigation at your nearest farm science centre.",
+    "duration_months": 1,
+    "cost_inr": 0,
+    "links": [
+     "https://kvk.icar.gov.in"
+    ]
+   },
+   {
+    "step": 2,
+    "title": "Work on a progressive farm",
+    "description": "Learn on the job, earn while learning.",
+    "duration_months": 6,
+    "cost_inr": 0
+   },
+   {
+    "step": 3,
+    "title": "Start your own plot or service",
+    "description": "Use a Mudra or bank loan for tools and seeds.",
+    "duration_months": 0,
+    "cost_inr": 0,
+    "links": [
+     "https://www.mudra.org.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_003",
+  "career_id": "career_002",
+  "route_name": "Tailoring & Design Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Short tailoring course",
+    "description": "Learn cutting and stitching at a Skill India or community centre. Often free.",
+    "duration_months": 6,
+    "cost_inr": 3000,
+    "links": [
+     "https://www.skillindiadigital.gov.in"
+    ]
+   },
+   {
+    "step": 2,
+    "title": "Work with a boutique",
+    "description": "Practise on real orders and learn pricing.",
+    "duration_months": 6,
+    "cost_inr": 0
+   },
+   {
+    "step": 3,
+    "title": "Start from home",
+    "description": "Buy a machine, take local orders, and use a Mudra loan if needed.",
+    "duration_months": 0,
+    "cost_inr": 15000,
+    "links": [
+     "https://www.mudra.org.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_004",
+  "career_id": "career_003",
+  "route_name": "ITI Electrician Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Finish Class 10",
+    "description": "Pass Class 10. Most trades and diplomas start from here.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "Enrol in ITI Electrician trade",
+    "description": "Apply for ITI admission after Class 10. Government ITIs are low cost.",
+    "duration_months": 24,
+    "cost_inr": 0,
+    "links": [
+     "https://skilltraining.tn.gov.in"
+    ]
+   },
+   {
+    "step": 3,
+    "title": "Apprenticeship with stipend (NAPS)",
+    "description": "Register on the apprenticeship portal and get placed with an employer.",
+    "duration_months": 12,
+    "cost_inr": 0,
+    "links": [
+     "https://www.apprenticeshipindia.gov.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_005",
+  "career_id": "career_004",
+  "route_name": "Healthcare Support Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Finish Class 10",
+    "description": "Pass Class 10. Most trades and diplomas start from here.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "Health worker short course",
+    "description": "Home health aide or general duty assistant course under Skill India.",
+    "duration_months": 6,
+    "cost_inr": 5000,
+    "links": [
+     "https://www.skillindiadigital.gov.in"
+    ]
+   },
+   {
+    "step": 3,
+    "title": "Join a clinic or hospital",
+    "description": "Start as an assistant and learn on the job. Then consider ANM or GNM.",
+    "duration_months": 12,
+    "cost_inr": 0,
+    "links": [
+     "https://www.ncs.gov.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_006",
+  "career_id": "career_005",
+  "route_name": "Small Business Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Learn basic accounts",
+    "description": "Free short courses on bookkeeping and customer service.",
+    "duration_months": 2,
+    "cost_inr": 0,
+    "links": [
+     "https://swayam.gov.in"
+    ]
+   },
+   {
+    "step": 2,
+    "title": "Start small, close to home",
+    "description": "Begin with one product and a local customer base.",
+    "duration_months": 6,
+    "cost_inr": 5000
+   },
+   {
+    "step": 3,
+    "title": "Get a Mudra loan",
+    "description": "Collateral-free loans for small businesses. Check the Shishu category.",
+    "duration_months": 0,
+    "cost_inr": 0,
+    "links": [
+     "https://www.mudra.org.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_007",
+  "career_id": "career_006",
+  "route_name": "Teacher Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Finish Class 12",
+    "description": "Pass Class 12 in the stream the course needs.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "D.El.Ed or B.A. + B.Ed",
+    "description": "Teacher education diploma or degree.",
+    "duration_months": 48,
+    "cost_inr": 40000
+   },
+   {
+    "step": 3,
+    "title": "Pass TET",
+    "description": "Teacher Eligibility Test for government school posts.",
+    "duration_months": 6,
+    "cost_inr": 500,
+    "links": [
+     "https://ctet.nic.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_008",
+  "career_id": "career_007",
+  "route_name": "Software Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Finish Class 12",
+    "description": "Pass Class 12 in the stream the course needs.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "Free online courses",
+    "description": "Learn programming from free SWAYAM and NPTEL courses.",
+    "duration_months": 12,
+    "cost_inr": 0,
+    "links": [
+     "https://swayam.gov.in"
+    ]
+   },
+   {
+    "step": 3,
+    "title": "Build 3 small projects",
+    "description": "A simple website, a calculator and a data app. Show them to employers.",
+    "duration_months": 6,
+    "cost_inr": 0
+   },
+   {
+    "step": 4,
+    "title": "Apply for internships",
+    "description": "Use the National Career Service portal and company career pages.",
+    "duration_months": 0,
+    "cost_inr": 0,
+    "links": [
+     "https://www.ncs.gov.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_009",
+  "career_id": "career_008",
+  "route_name": "Government Jobs Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Finish Class 10",
+    "description": "Pass Class 10. Most trades and diplomas start from here.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "Prepare for TNPSC Group 4 or SSC MTS",
+    "description": "Free study material is available on official sites and from the state.",
+    "duration_months": 12,
+    "cost_inr": 0,
+    "links": [
+     "https://www.tnpsc.gov.in"
+    ]
+   },
+   {
+    "step": 3,
+    "title": "Move up with higher qualifications",
+    "description": "Prepare for CHSL and Group 2 after Class 12 and graduation.",
+    "duration_months": 24,
+    "cost_inr": 0,
+    "links": [
+     "https://ssc.gov.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_010",
+  "career_id": "career_009",
+  "route_name": "Beauty & Wellness Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Beautician certificate course",
+    "description": "6-month certificate under Skill India.",
+    "duration_months": 6,
+    "cost_inr": 6000,
+    "links": [
+     "https://www.skillindiadigital.gov.in"
+    ]
+   },
+   {
+    "step": 2,
+    "title": "Work in a salon",
+    "description": "Build a customer base and learn pricing.",
+    "duration_months": 6,
+    "cost_inr": 0
+   },
+   {
+    "step": 3,
+    "title": "Open a home salon",
+    "description": "Use a Mudra loan for equipment.",
+    "duration_months": 0,
+    "cost_inr": 10000,
+    "links": [
+     "https://www.mudra.org.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_011",
+  "career_id": "career_010",
+  "route_name": "Media Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Finish Class 12",
+    "description": "Pass Class 12 in the stream the course needs.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "Free journalism and media courses",
+    "description": "SWAYAM and university open courses.",
+    "duration_months": 6,
+    "cost_inr": 0,
+    "links": [
+     "https://swayam.gov.in"
+    ]
+   },
+   {
+    "step": 3,
+    "title": "Start a local news channel or page",
+    "description": "Report local stories, build a portfolio, and apply for stringer work.",
+    "duration_months": 6,
+    "cost_inr": 0
+   }
+  ]
+ },
+ {
+  "id": "pathway_012",
+  "career_id": "career_011",
+  "route_name": "Solar Technician Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Finish Class 10",
+    "description": "Pass Class 10. Most trades and diplomas start from here.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "Solar PV installer course",
+    "description": "Short course, free under Skill India for eligible youth.",
+    "duration_months": 3,
+    "cost_inr": 0,
+    "links": [
+     "https://www.skillindiadigital.gov.in"
+    ]
+   },
+   {
+    "step": 3,
+    "title": "Join an installer firm",
+    "description": "Learn site work and earn as a helper first.",
+    "duration_months": 6,
+    "cost_inr": 0,
+    "links": [
+     "https://www.ncs.gov.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_013",
+  "career_id": "career_012",
+  "route_name": "ITI Mechanic Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Finish Class 10",
+    "description": "Pass Class 10. Most trades and diplomas start from here.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "ITI Mechanic Motor Vehicle",
+    "description": "2-year trade at a government ITI.",
+    "duration_months": 24,
+    "cost_inr": 0,
+    "links": [
+     "https://skilltraining.tn.gov.in"
+    ]
+   },
+   {
+    "step": 3,
+    "title": "Apprenticeship (NAPS)",
+    "description": "Work at a dealership or garage with a stipend.",
+    "duration_months": 12,
+    "cost_inr": 0,
+    "links": [
+     "https://www.apprenticeshipindia.gov.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_014",
+  "career_id": "career_013",
+  "route_name": "Phone Repair Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Mobile repair course",
+    "description": "3 to 6 month course under Skill India or a local institute.",
+    "duration_months": 4,
+    "cost_inr": 10000,
+    "links": [
+     "https://www.skillindiadigital.gov.in"
+    ]
+   },
+   {
+    "step": 2,
+    "title": "Work with a repair shop",
+    "description": "Learn on real phones.",
+    "duration_months": 6,
+    "cost_inr": 0
+   },
+   {
+    "step": 3,
+    "title": "Open your own counter",
+    "description": "Small tool kit and stock, with a Mudra loan if needed.",
+    "duration_months": 0,
+    "cost_inr": 20000,
+    "links": [
+     "https://www.mudra.org.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_015",
+  "career_id": "career_014",
+  "route_name": "ITI Welder Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Finish Class 10",
+    "description": "Pass Class 10. Most trades and diplomas start from here.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "ITI Welder trade",
+    "description": "1 to 2 year trade at a government ITI.",
+    "duration_months": 18,
+    "cost_inr": 0,
+    "links": [
+     "https://skilltraining.tn.gov.in"
+    ]
+   },
+   {
+    "step": 3,
+    "title": "Apprenticeship (NAPS)",
+    "description": "Paid work at a fabrication unit.",
+    "duration_months": 12,
+    "cost_inr": 0,
+    "links": [
+     "https://www.apprenticeshipindia.gov.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_016",
+  "career_id": "career_015",
+  "route_name": "Dairy Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "KVK dairy and animal care course",
+    "description": "Free short course in feeding, health and milk handling.",
+    "duration_months": 1,
+    "cost_inr": 0,
+    "links": [
+     "https://kvk.icar.gov.in"
+    ]
+   },
+   {
+    "step": 2,
+    "title": "Start with 2 animals",
+    "description": "Learn daily care and record income and costs.",
+    "duration_months": 6,
+    "cost_inr": 15000
+   },
+   {
+    "step": 3,
+    "title": "Grow with a loan",
+    "description": "Use a bank or Mudra loan to expand and sell to a milk society.",
+    "duration_months": 0,
+    "cost_inr": 0,
+    "links": [
+     "https://www.mudra.org.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_017",
+  "career_id": "career_016",
+  "route_name": "Armed Forces Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Finish Class 10",
+    "description": "Pass Class 10. Most trades and diplomas start from here.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "Check the recruitment notice",
+    "description": "Agniveer, state police and other bodies publish age, height and exam rules each year.",
+    "duration_months": 3,
+    "cost_inr": 0,
+    "links": [
+     "https://joinindianarmy.nic.in"
+    ]
+   },
+   {
+    "step": 3,
+    "title": "Prepare fitness and the written test",
+    "description": "Train daily and practise past papers.",
+    "duration_months": 6,
+    "cost_inr": 0
+   }
+  ]
+ },
+ {
+  "id": "pathway_018",
+  "career_id": "career_017",
+  "route_name": "Village Digital Entrepreneur Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Finish Class 12",
+    "description": "Pass Class 12 in the stream the course needs.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "CSC Village Level Entrepreneur registration",
+    "description": "Register with Common Service Centres to offer government services.",
+    "duration_months": 1,
+    "cost_inr": 5000,
+    "links": [
+     "https://csc.gov.in"
+    ]
+   },
+   {
+    "step": 3,
+    "title": "Add banking services",
+    "description": "Become a Bank Mitra with a partner bank.",
+    "duration_months": 3,
+    "cost_inr": 0
+   }
+  ]
+ },
+ {
+  "id": "pathway_019",
+  "career_id": "career_018",
+  "route_name": "Pharmacy Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Class 12 with science",
+    "description": "Physics, Chemistry and Biology or Maths.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "D.Pharm (2 years)",
+    "description": "Diploma in Pharmacy at a PCI-approved institute.",
+    "duration_months": 24,
+    "cost_inr": 90000,
+    "links": [
+     "https://www.pci.gov.in"
+    ]
+   },
+   {
+    "step": 3,
+    "title": "Register with the state pharmacy council",
+    "description": "Needed to work as a pharmacist.",
+    "duration_months": 1,
+    "cost_inr": 1000
+   }
+  ]
+ },
+ {
+  "id": "pathway_020",
+  "career_id": "career_019",
+  "route_name": "Lab Technician Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Class 12 with science",
+    "description": "Biology or science stream.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "DMLT (2 years)",
+    "description": "Diploma in Medical Laboratory Technology.",
+    "duration_months": 24,
+    "cost_inr": 60000
+   },
+   {
+    "step": 3,
+    "title": "Internship at a hospital lab",
+    "description": "Practical work before your first job.",
+    "duration_months": 6,
+    "cost_inr": 0,
+    "links": [
+     "https://www.ncs.gov.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_021",
+  "career_id": "career_020",
+  "route_name": "Cook & Hospitality Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Finish Class 10",
+    "description": "Pass Class 10. Most trades and diplomas start from here.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "Food production course",
+    "description": "ITI, PMKVY or Craftsmanship Food Production course.",
+    "duration_months": 12,
+    "cost_inr": 15000,
+    "links": [
+     "https://www.skillindiadigital.gov.in"
+    ]
+   },
+   {
+    "step": 3,
+    "title": "Hotel apprenticeship",
+    "description": "Paid on-the-job learning in a hotel or restaurant.",
+    "duration_months": 12,
+    "cost_inr": 0,
+    "links": [
+     "https://www.apprenticeshipindia.gov.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_022",
+  "career_id": "career_021",
+  "route_name": "Online Seller Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Free digital marketing basics",
+    "description": "Free courses on Skill India Digital and SWAYAM.",
+    "duration_months": 2,
+    "cost_inr": 0,
+    "links": [
+     "https://swayam.gov.in"
+    ]
+   },
+   {
+    "step": 2,
+    "title": "List 5 local products online",
+    "description": "Start with what you know: pickles, crafts, handloom.",
+    "duration_months": 3,
+    "cost_inr": 3000
+   },
+   {
+    "step": 3,
+    "title": "Reach more buyers",
+    "description": "Use government e-marketplaces and social media.",
+    "duration_months": 6,
+    "cost_inr": 0,
+    "links": [
+     "https://gem.gov.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_023",
+  "career_id": "career_022",
+  "route_name": "Design Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Finish Class 12",
+    "description": "Pass Class 12 in the stream the course needs.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "Free design tools and tutorials",
+    "description": "Learn Canva and free design tools.",
+    "duration_months": 6,
+    "cost_inr": 0,
+    "links": [
+     "https://swayam.gov.in"
+    ]
+   },
+   {
+    "step": 3,
+    "title": "Build a portfolio of 10 designs",
+    "description": "Make posters for local shops. Show your work online.",
+    "duration_months": 6,
+    "cost_inr": 0
+   }
+  ]
+ },
+ {
+  "id": "pathway_024",
+  "career_id": "career_023",
+  "route_name": "ECCE Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Finish Class 12",
+    "description": "Pass Class 12 in the stream the course needs.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "ECCE diploma (2 years)",
+    "description": "Early childhood care and education diploma.",
+    "duration_months": 24,
+    "cost_inr": 20000
+   },
+   {
+    "step": 3,
+    "title": "Join a pre-school or Anganwadi",
+    "description": "Anganwadi posts are listed locally by the state.",
+    "duration_months": 0,
+    "cost_inr": 0
+   }
+  ]
+ },
+ {
+  "id": "pathway_025",
+  "career_id": "career_024",
+  "route_name": "Artisan Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Register as an artisan",
+    "description": "Register on the PM Vishwakarma portal (age 18+).",
+    "duration_months": 1,
+    "cost_inr": 0,
+    "links": [
+     "https://pmvishwakarma.gov.in"
+    ]
+   },
+   {
+    "step": 2,
+    "title": "Skill training with stipend",
+    "description": "Basic and advanced training with a daily stipend and toolkit support.",
+    "duration_months": 1,
+    "cost_inr": 0,
+    "links": [
+     "https://pmvishwakarma.gov.in"
+    ]
+   },
+   {
+    "step": 3,
+    "title": "Sell through exhibitions and online",
+    "description": "Use state handloom boards and online marketplaces.",
+    "duration_months": 0,
+    "cost_inr": 0
+   }
+  ]
+ },
+ {
+  "id": "pathway_026",
+  "career_id": "career_025",
+  "route_name": "Civil Diploma Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Finish Class 10",
+    "description": "Pass Class 10. Most trades and diplomas start from here.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "Diploma in Civil Engineering (3 years)",
+    "description": "At a government polytechnic.",
+    "duration_months": 36,
+    "cost_inr": 30000,
+    "links": [
+     "https://www.tngptc.in"
+    ]
+   },
+   {
+    "step": 3,
+    "title": "Site apprenticeship",
+    "description": "Work under an engineer on a real site.",
+    "duration_months": 12,
+    "cost_inr": 0,
+    "links": [
+     "https://www.apprenticeshipindia.gov.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_027",
+  "career_id": "career_026",
+  "route_name": "Nursing Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Class 12 with science",
+    "description": "Biology required.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "GNM or B.Sc Nursing",
+    "description": "3.5 or 4 years at a recognised college. Government colleges cost less.",
+    "duration_months": 48,
+    "cost_inr": 150000,
+    "links": [
+     "https://www.indiannursingcouncil.org"
+    ]
+   },
+   {
+    "step": 3,
+    "title": "Register with the state nursing council",
+    "description": "Needed to work as a nurse.",
+    "duration_months": 1,
+    "cost_inr": 1000
+   }
+  ]
+ },
+ {
+  "id": "pathway_028",
+  "career_id": "career_027",
+  "route_name": "EV Technician Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Finish Class 10",
+    "description": "Pass Class 10. Most trades and diplomas start from here.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "ITI Electrician, then EV short course",
+    "description": "Add an electric vehicle repair course after the ITI.",
+    "duration_months": 12,
+    "cost_inr": 10000,
+    "links": [
+     "https://skilltraining.tn.gov.in"
+    ]
+   },
+   {
+    "step": 3,
+    "title": "Apprenticeship (NAPS)",
+    "description": "Join an EV service centre.",
+    "duration_months": 12,
+    "cost_inr": 0,
+    "links": [
+     "https://www.apprenticeshipindia.gov.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_029",
+  "career_id": "career_028",
+  "route_name": "Drone Pilot Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Finish Class 10",
+    "description": "Pass Class 10. Most trades and diplomas start from here.",
+    "duration_months": 0,
+    "cost_inr": 0
+   },
+   {
+    "step": 2,
+    "title": "DGCA remote pilot training",
+    "description": "Take a course at a DGCA approved institute. Age 18+ with Class 10.",
+    "duration_months": 1,
+    "cost_inr": 55000,
+    "links": [
+     "https://www.dgca.gov.in"
+    ]
+   },
+   {
+    "step": 3,
+    "title": "Join a drone service firm or start a service",
+    "description": "Offer crop spraying to farmers.",
+    "duration_months": 0,
+    "cost_inr": 0
+   }
+  ]
+ },
+ {
+  "id": "pathway_030",
+  "career_id": "career_029",
+  "route_name": "Customer Support Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "IT-ITeS short course",
+    "description": "Typing, computer basics and spoken English under Skill India.",
+    "duration_months": 3,
+    "cost_inr": 0,
+    "links": [
+     "https://www.skillindiadigital.gov.in"
+    ]
+   },
+   {
+    "step": 2,
+    "title": "Apply to call centres and BPOs",
+    "description": "Use the National Career Service portal.",
+    "duration_months": 0,
+    "cost_inr": 0,
+    "links": [
+     "https://www.ncs.gov.in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pathway_031",
+  "career_id": "career_030",
+  "route_name": "Accounts Route",
+  "steps": [
+   {
+    "step": 1,
+    "title": "Tally and GST course",
+    "description": "3 to 6 month course. Many are free through Skill India.",
+    "duration_months": 4,
+    "cost_inr": 8000,
+    "links": [
+     "https://www.skillindiadigital.gov.in"
+    ]
+   },
+   {
+    "step": 2,
+    "title": "Assist a local accountant",
+    "description": "Learn practical GST filing and bookkeeping.",
+    "duration_months": 6,
+    "cost_inr": 0
+   },
+   {
+    "step": 3,
+    "title": "Offer your own accounts service",
+    "description": "Serve local shops and farms.",
+    "duration_months": 0,
+    "cost_inr": 0
+   }
+  ]
+ }
+]

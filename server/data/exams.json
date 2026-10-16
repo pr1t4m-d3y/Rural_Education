@@ -1,0 +1,194 @@
+[
+ {
+  "id": "exam_trust_01",
+  "name": "Tamil Nadu Rural Students Talent Search Examination (TRUST)",
+  "conducting_body": "Directorate of Government Examinations, Tamil Nadu",
+  "target_class": 9,
+  "eligible_criteria": {
+   "min_class": 9,
+   "max_class": 9,
+   "school_type": "rural_government_or_aided",
+   "parent_annual_income_max": 100000
+  },
+  "scholarship_amount": "₹1,000 per annum for 4 years (Class 9 to 12)",
+  "official_url": "https://www.dge.tn.gov.in",
+  "exam_month": "September",
+  "verified": false
+ },
+ {
+  "id": "exam_nmms_01",
+  "name": "National Means-cum-Merit Scholarship Scheme (NMMSS)",
+  "conducting_body": "Department of School Education & Literacy, MoE",
+  "target_class": 8,
+  "eligible_criteria": {
+   "min_class": 8,
+   "max_class": 8,
+   "school_type": "government_local_body_aided",
+   "parent_annual_income_max": 350000
+  },
+  "scholarship_amount": "₹12,000 per annum (₹1,000/month) for Classes 9 to 12",
+  "official_url": "https://scholarships.gov.in",
+  "exam_month": "November",
+  "verified": false
+ },
+ {
+  "id": "exam_poly_01",
+  "name": "Tamil Nadu Government Polytechnic Lateral & Regular Admission",
+  "conducting_body": "Directorate of Technical Education (DOTE), TN",
+  "target_class": 10,
+  "eligible_criteria": {
+   "min_class": 10,
+   "max_class": 12,
+   "min_marks_maths_science": 35
+  },
+  "scholarship_amount": "Low-fee 3-year diploma after Class 10. Ask the college about fee waivers.",
+  "official_url": "https://www.tndte.gov.in",
+  "exam_month": "May",
+  "verified": false
+ },
+ {
+  "id": "exam_iti_01",
+  "name": "Government Industrial Training Institute (ITI) Admissions",
+  "conducting_body": "Department of Employment & Training, TN",
+  "target_class": 10,
+  "eligible_criteria": {
+   "min_class": 8,
+   "max_class": 12
+  },
+  "scholarship_amount": "Low-cost trade training. Stipends and kits vary by scheme. Check the official site.",
+  "official_url": "https://skilltraining.tn.gov.in",
+  "exam_month": "June",
+  "verified": false
+ },
+ {
+  "id": "exam_ntse",
+  "name": "NTSE (National Talent Search Examination)",
+  "conducting_body": "NCERT",
+  "target_class": 10,
+  "eligible_criteria": {
+   "min_class": 10,
+   "max_class": 10
+  },
+  "scholarship_amount": "Scholarship for Class 11 to PhD for selected students",
+  "official_url": "https://ncert.nic.in/national-talent-examination.php",
+  "exam_month": "November (Stage 1)",
+  "verified": false
+ },
+ {
+  "id": "exam_tnpsc4",
+  "name": "TNPSC Group 4",
+  "conducting_body": "Tamil Nadu Public Service Commission",
+  "target_class": 10,
+  "eligible_criteria": {
+   "min_class": 10
+  },
+  "scholarship_amount": "Government jobs, pay as per state scale",
+  "official_url": "https://www.tnpsc.gov.in",
+  "exam_month": "Varies. Check the yearly notice",
+  "verified": false
+ },
+ {
+  "id": "exam_sscmts",
+  "name": "SSC MTS",
+  "conducting_body": "Staff Selection Commission",
+  "target_class": 10,
+  "eligible_criteria": {
+   "min_class": 10
+  },
+  "scholarship_amount": "Central government jobs",
+  "official_url": "https://ssc.gov.in",
+  "exam_month": "Varies. Check the yearly notice",
+  "verified": false
+ },
+ {
+  "id": "exam_rrbd",
+  "name": "Railway Group D",
+  "conducting_body": "Railway Recruitment Boards",
+  "target_class": 10,
+  "eligible_criteria": {
+   "min_class": 10
+  },
+  "scholarship_amount": "Railway jobs (Class 10 or ITI)",
+  "official_url": "https://indianrailways.gov.in",
+  "exam_month": "Varies. Check the yearly notice",
+  "verified": false
+ },
+ {
+  "id": "exam_sscchsl",
+  "name": "SSC CHSL",
+  "conducting_body": "Staff Selection Commission",
+  "target_class": 12,
+  "eligible_criteria": {
+   "min_class": 12
+  },
+  "scholarship_amount": "Central government clerk and assistant jobs",
+  "official_url": "https://ssc.gov.in",
+  "exam_month": "Varies. Check the yearly notice",
+  "verified": false
+ },
+ {
+  "id": "exam_neet",
+  "name": "NEET UG",
+  "conducting_body": "National Testing Agency",
+  "target_class": 12,
+  "eligible_criteria": {
+   "min_class": 12
+  },
+  "scholarship_amount": "Entry to MBBS, BDS and other medical courses",
+  "official_url": "https://neet.nta.nic.in",
+  "exam_month": "May",
+  "verified": false
+ },
+ {
+  "id": "exam_jee",
+  "name": "JEE Main",
+  "conducting_body": "National Testing Agency",
+  "target_class": 12,
+  "eligible_criteria": {
+   "min_class": 12
+  },
+  "scholarship_amount": "Entry to NITs, IIITs and other engineering colleges",
+  "official_url": "https://jeemain.nta.nic.in",
+  "exam_month": "January and April",
+  "verified": false
+ },
+ {
+  "id": "exam_cuet",
+  "name": "CUET UG",
+  "conducting_body": "National Testing Agency",
+  "target_class": 12,
+  "eligible_criteria": {
+   "min_class": 12
+  },
+  "scholarship_amount": "Entry to central and many state universities",
+  "official_url": "https://cuet.nta.nic.in",
+  "exam_month": "May to June",
+  "verified": false
+ },
+ {
+  "id": "exam_nda",
+  "name": "NDA (National Defence Academy)",
+  "conducting_body": "UPSC",
+  "target_class": 12,
+  "eligible_criteria": {
+   "min_class": 12
+  },
+  "scholarship_amount": "Officer training for Army, Navy, Air Force",
+  "official_url": "https://upsc.gov.in",
+  "exam_month": "April and September",
+  "verified": false
+ },
+ {
+  "id": "exam_tet",
+  "name": "TET (Teacher Eligibility Test)",
+  "conducting_body": "State TRB / CBSE",
+  "target_class": 12,
+  "eligible_criteria": {
+   "min_class": 12
+  },
+  "scholarship_amount": "Needed for government school teacher posts",
+  "official_url": "https://ctet.nic.in",
+  "exam_month": "Varies. Check the yearly notice",
+  "verified": false
+ }
+]

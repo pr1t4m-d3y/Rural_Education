@@ -1,11 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, AppState, BackHandler, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, AppState, BackHandler, LayoutAnimation, StyleSheet, Text, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { useFonts } from 'expo-font';
+import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Tab, hashPin, loadState, useProfile, useStore } from './src/store';
 import { C, shadow } from './src/theme';
-import { Btn, Icon, Input, T } from './src/ui';
+import { Btn, Icon, Input, Press, T, animateLayout } from './src/ui';
+import { fontAssets, installFonts } from './src/fonts';
 import { speak, stopSpeech } from './src/voice';
+import { syncNow, syncBlocked } from './src/sync';
+import { refreshListings } from './src/hub';
 import { Welcome } from './src/screens/Welcome';
 import { Home } from './src/screens/Home';
 import { Discover, CareerDetail } from './src/screens/Discover';
@@ -13,8 +18,9 @@ import { TryItList, TryItPlay } from './src/screens/TryIt';
 import { Learn, Lesson } from './src/screens/Learn';
 import { Jobs, OppDetail } from './src/screens/Jobs';
 import { Classes, NewClass, ModuleDetail, Builder } from './src/screens/Classes';
-import { ClassDetail } from './src/screens/Teacher';
+import { ClassDetail, GroupSession } from './src/screens/Teacher';
 import { Me, Privacy, DoorCard } from './src/screens/Me';
+import { AskSheet } from './src/screens/Ask';
 
 const TABS: { id: Tab; label: string; icon: string; on: string }[] = [
   { id: 'home', label: 'Home', icon: 'home-outline', on: 'home' },
@@ -26,11 +32,11 @@ const TABS: { id: Tab; label: string; icon: string; on: string }[] = [
 const TAB_VIEW: Record<Tab, React.FC> = { home: Home, discover: Discover, learn: Learn, jobs: Jobs, classes: Classes };
 const PAGES: Record<string, React.FC<{ params?: any }>> = {
   career: CareerDetail, tryits: TryItList, tryit: TryItPlay, lesson: Lesson, opp: OppDetail, doorcard: DoorCard, privacy: Privacy, me: Me,
-  module: ModuleDetail, builder: Builder, newclass: NewClass, class: ClassDetail,
+  module: ModuleDetail, builder: Builder, newclass: NewClass, class: ClassDetail, group: GroupSession,
 };
 
 function Shell() {
-  const { tab, stack, go, push } = useStore();
+  const { tab, stack, go, push, set, fabHide } = useStore();
   const p = useProfile()!;
   const inset = useSafeAreaInsets();
   const top = stack[stack.length - 1];
@@ -38,25 +44,29 @@ function Shell() {
   const TabView = TAB_VIEW[tab];
   return (
     <View style={{ flex: 1 }}>
-      <View style={{ flex: 1 }}>{Page ? <Page key={stack.length} params={top.params} /> : <TabView />}</View>
+      <View style={{ flex: 1, paddingBottom: top ? 0 : Math.max(inset.bottom, 10) + 78 }}>{Page ? <Page key={stack.length} params={top.params} /> : <TabView key={tab} />}</View>
       {!top && (
-        <Pressable accessibilityLabel="Me" onPress={() => { stopSpeech(); push('me'); }} style={[st.me, { top: inset.top + 10 }]}>
-          <Text style={{ fontSize: 24 }}>{p.avatar}</Text>
-        </Pressable>
+        <>
+          <Press onPress={() => { stopSpeech(); push('me'); }} style={[st.me, { top: inset.top + 10 }]}><Text style={{ fontSize: 24 }}>{p.avatar}</Text></Press>
+          {!fabHide && <Press onPress={() => set({ askOpen: true })} style={[st.fab, { bottom: Math.max(inset.bottom, 10) + 92 }]}>
+            <LinearGradient colors={['#6D3FD0', '#9B6BF2']} style={st.fabIn}><Icon name="sparkles" size={20} color="#fff" /><Text style={{ color: '#fff', fontWeight: '800' }}>Ask Vazhi</Text></LinearGradient>
+          </Press>}
+          <View style={[st.barWrap, { bottom: Math.max(inset.bottom, 10) }]}>
+            <View style={st.bar}>
+              {TABS.map((t) => {
+                const on = tab === t.id;
+                return (
+                  <Press key={t.id} style={st.tab} onPress={() => { stopSpeech(); go(t.id); }} onLongPress={() => speak(t.label, `nav-${t.id}`)}>
+                    <View style={[st.dot, on && { backgroundColor: C.primary }]}><Icon name={on ? t.on : t.icon} size={21} color={on ? '#fff' : C.muted} /></View>
+                    <Text style={[st.label, on && { color: C.primaryDark, fontWeight: '800' }]} numberOfLines={1}>{t.label}</Text>
+                  </Press>
+                );
+              })}
+            </View>
+          </View>
+        </>
       )}
-      {!top && (
-        <View style={[st.bar, { paddingBottom: Math.max(inset.bottom, 8) }]}>
-          {TABS.map((t) => {
-            const on = tab === t.id;
-            return (
-              <Pressable key={t.id} style={st.tab} onPress={() => { stopSpeech(); go(t.id); }} onLongPress={() => speak(t.label, `nav-${t.id}`)} accessibilityLabel={t.label}>
-                <View style={[st.dot, on && { backgroundColor: C.primarySoft }]}><Icon name={on ? t.on : t.icon} size={22} color={on ? C.primaryDark : C.muted} /></View>
-                <Text style={[st.label, on && { color: C.primaryDark }]} numberOfLines={1}>{t.label}</Text>
-              </Pressable>
-            );
-          })}
-        </View>
-      )}
+      <AskSheet />
     </View>
   );
 }
@@ -93,17 +103,25 @@ function Root() {
   const p = useProfile();
   const last = useRef(Date.now());
   const bg = useRef(0);
-  useEffect(() => { loadState(); }, []);
+  useEffect(() => { loadState().then(() => { refreshListings(); syncNow(true); }); }, []);
   useEffect(() => {
-    const sub = BackHandler.addEventListener('hardwareBackPress', () => { if (stack.length) { stopSpeech(); return back(); } return false; });
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (useStore.getState().askOpen) { set({ askOpen: false }); return true; }
+      if (stack.length) { stopSpeech(); return back(); } return false;
+    });
     return () => sub.remove();
   }, [stack.length]);
   useEffect(() => {
     const a = AppState.addEventListener('change', (s) => {
+      const pr = () => useStore.getState().profiles.find((x) => x.id === useStore.getState().activeId);
       if (s !== 'active') bg.current = Date.now();
-      else if (bg.current && Date.now() - bg.current > 5 * 60000 && useStore.getState().profiles.find((x) => x.id === useStore.getState().activeId)?.pin) set({ locked: true });
+      else { if (bg.current && Date.now() - bg.current > 5 * 60000 && pr()?.pin) set({ locked: true }); syncNow(true); }
     });
-    const iv = setInterval(() => { const pr = useStore.getState().profiles.find((x) => x.id === useStore.getState().activeId); if (pr?.pin && Date.now() - last.current > 3 * 60000) set({ locked: true }); }, 15000);
+    const iv = setInterval(() => {
+      const pr = useStore.getState().profiles.find((x) => x.id === useStore.getState().activeId);
+      if (pr?.pin && Date.now() - last.current > 3 * 60000) set({ locked: true });
+      if (pr) syncNow(true); // opportunistic background sync while the app is open
+    }, 45000);
     return () => { a.remove(); clearInterval(iv); };
   }, []);
   if (!ready) return <View style={st.center}><ActivityIndicator color={C.primary} size="large" /></View>;
@@ -117,6 +135,10 @@ function Root() {
 }
 
 export default function App() {
+  const [loaded] = useFonts(fontAssets);
+  useEffect(() => { if (loaded) installFonts(); }, [loaded]);
+  if (!loaded) return <View style={st.center}><ActivityIndicator color={C.primary} size="large" /></View>;
+  installFonts();
   return (
     <SafeAreaProvider>
       <StatusBar style="dark" />
@@ -127,12 +149,15 @@ export default function App() {
 
 const st = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: C.bg },
-  bar: { flexDirection: 'row', backgroundColor: C.surface, paddingTop: 8, borderTopLeftRadius: 24, borderTopRightRadius: 24, ...shadow, shadowOffset: { width: 0, height: -3 } },
+  barWrap: { position: 'absolute', left: 14, right: 14 },
+  bar: { flexDirection: 'row', backgroundColor: C.surface, borderRadius: 32, paddingVertical: 8, paddingHorizontal: 6, ...shadow, shadowOpacity: 0.2 },
   tab: { flex: 1, alignItems: 'center', gap: 2 },
-  dot: { width: 52, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
-  label: { fontSize: 11, fontWeight: '700', color: C.muted },
+  dot: { width: 48, height: 34, borderRadius: 17, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  label: { fontSize: 10.5, fontWeight: '600', color: C.muted },
   me: { position: 'absolute', right: 16, width: 46, height: 46, borderRadius: 23, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', ...shadow },
+  fab: { position: 'absolute', right: 16, borderRadius: 26, ...shadow },
+  fabIn: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, height: 46, borderRadius: 26 },
   lock: { backgroundColor: C.bg, alignItems: 'center', justifyContent: 'center', gap: 8 },
-  toast: { position: 'absolute', left: 20, right: 20, bottom: 110, backgroundColor: '#1F2A37', borderRadius: 16, padding: 14 },
+  toast: { position: 'absolute', left: 20, right: 20, bottom: 170, backgroundColor: '#16212B', borderRadius: 18, padding: 14 },
   toastText: { color: '#fff', fontSize: 14, fontWeight: '600', textAlign: 'center' },
 });

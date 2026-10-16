@@ -10,7 +10,7 @@ export interface Profile {
   role: Role; udise?: string; // teachers: school UDISE code, approval pending in this offline build
   pin?: string; // salted hash; protects from siblings, not from adults who control the phone
   consent: 'guest' | 'verified' | 'withdrawn';
-  consentBy?: string; consentAt?: number; deleteAt?: number;
+  consentBy?: string; consentAt?: number; deleteAt?: number; demo?: boolean;
 }
 export interface Doubt { id: string; conceptId: string; classCode?: string; text: string; at: number; answer?: string }
 export interface PData {
@@ -27,16 +27,22 @@ export interface PData {
   endorsements: { by: string; text: string; at: number }[];
   demand: string[]; // concepts the student asked a class for
   reminder: { on: boolean; hour: number };
+  viewed: string[]; // careers opened (explored)
+  interested: string[]; // partner listings the student asked about
+  mentorQs: { id: string; mentorId: string; text: string; state: 'waiting' | 'approved'; at: number }[];
+  talkStartedAt: number | null;
+  subs: string[]; // teacher ids the student subscribes to
 }
 export interface ClassRec {
-  id: string; code: string; name: string; teacherId: string; members: string[];
+  id: string; code: string; name: string; teacherId: string; teacherKey: string; members: string[];
   attested: Record<string, { at: number; by: string }>;
+  group?: { qid: string; conceptId: string; counts: number[]; at: number }[];
 }
 export interface Rec { id: string; classId: string; studentId: string; oppId: string; reason: string; by: string; state: 'pending' | 'accepted' | 'declined'; at: number }
 
 const emptyData = (): PData => ({
   signals: null, talk: null, tryit: {}, attempts: [], eligibility: {}, checklist: {}, outbox: [],
-  hideSkills: [], enrol: {}, doubts: [], endorsements: [], demand: [], reminder: { on: false, hour: 18 },
+  hideSkills: [], enrol: {}, doubts: [], endorsements: [], demand: [], reminder: { on: false, hour: 18 }, viewed: [], interested: [], mentorQs: [], talkStartedAt: null, subs: [],
 });
 
 export type Tab = 'home' | 'discover' | 'learn' | 'jobs' | 'classes';
@@ -54,6 +60,7 @@ interface State {
   tab: Tab; stack: Route[]; toast: string | null;
   sens: Record<string, { income?: number; category?: string }>; // decrypted copy, never written to the JSON file
   lastSync: number | null;
+  hubUrl: string; hubOnline: boolean | null; listings: any[]; syncing: boolean; clockSkew: number; askOpen: boolean; askSeed: string; fabHide: boolean;
 
   set: (p: Partial<State>) => void;
   addProfile: (p: Profile) => void;
@@ -71,6 +78,7 @@ interface State {
   push: (name: string, params?: any) => void;
   back: () => boolean;
   say: (msg: string) => void;
+  enqueue: (type: string, payload: any) => void;
 }
 
 const FILE = (FS.documentDirectory ?? '') + 'vazhi-state.json';
@@ -79,15 +87,15 @@ let timer: any;
 const persist = (s: State) => {
   clearTimeout(timer);
   timer = setTimeout(() => {
-    const { lang, voiceFirst, privateMode, dataSaver, packs, profiles, activeId, data, classes, recs, modules, tcache, lastSync } = s;
-    FS.writeAsStringAsync(FILE, JSON.stringify({ lang, voiceFirst, privateMode, dataSaver, packs, profiles, activeId, data, classes, recs, modules, tcache, lastSync })).catch(() => {});
+    const { lang, voiceFirst, privateMode, dataSaver, packs, profiles, activeId, data, classes, recs, modules, tcache, lastSync, hubUrl, listings } = s;
+    FS.writeAsStringAsync(FILE, JSON.stringify({ lang, voiceFirst, privateMode, dataSaver, packs, profiles, activeId, data, classes, recs, modules, tcache, lastSync, hubUrl, listings })).catch(() => {});
   }, 400);
 };
 
 export const useStore = create<State>((set, get) => ({
   ready: false, lang: 'en', voiceFirst: true, privateMode: false, dataSaver: true, packs: [],
   profiles: [], activeId: null, locked: false, data: {}, classes: [], recs: [], modules: SEED_MODULES, tcache: {},
-  tab: 'home', stack: [], toast: null, sens: {}, lastSync: null,
+  tab: 'home', stack: [], toast: null, sens: {}, lastSync: null, hubUrl: '', hubOnline: null, listings: [], syncing: false, clockSkew: 0, askOpen: false, askSeed: '', fabHide: false,
 
   set: (p) => set(p),
   addProfile: (p) => set((s) => ({ profiles: [...s.profiles, p], data: { ...s.data, [p.id]: emptyData() }, activeId: p.id, locked: false, tab: p.role === 'student' ? 'discover' : 'home', stack: [] })),
@@ -114,7 +122,7 @@ export const useStore = create<State>((set, get) => ({
   }),
   patch: (fn) => { const id = get().activeId; if (id) get().patchOf(id, fn); },
   mut: (k, fn) => set((s) => { const v = clone(s[k]); fn(v as any); return { [k]: v } as any; }),
-  recordAttempt: (a) => get().patch((d) => { d.attempts.push(a); d.outbox.push({ id: `${a.at}-${a.questionId}`, type: 'RECORD_ATTEMPT', payload: { question_id: a.questionId, concept_id: a.conceptId, option_id: a.optionId, is_correct: a.correct, time_taken_ms: a.ms, hint_used: a.hint }, at: a.at }); }),
+  recordAttempt: (a) => get().patch((d) => { d.attempts.push(a); d.outbox.push({ id: `${a.at}-${a.questionId}`, type: 'RECORD_ATTEMPT', payload: { question_id: a.questionId, concept_id: a.conceptId, option_id: a.optionId, tag: a.tag, is_correct: a.correct, time_taken_ms: a.ms, hint_used: a.hint }, at: a.at }); }),
   saveTryit: (family, reaction, score) => get().patch((d) => { d.tryit[family] = { reaction, score }; d.outbox.push({ id: `${Date.now()}-${family}`, type: 'RECORD_TRYIT', payload: { family, reaction, performance_band: score >= 67 ? 'HIGH' : score >= 34 ? 'MEDIUM' : 'LOW' }, at: Date.now() }); }),
   setSensitive: (k, v) => {
     const id = get().activeId;
@@ -131,6 +139,7 @@ export const useStore = create<State>((set, get) => ({
     set((s) => ({ stack: s.stack.slice(0, -1) }));
     return true;
   },
+  enqueue: (type, payload) => get().patch((d) => { d.outbox.push({ id: newId('op'), type, payload, at: Date.now() }); }),
   say: (toast) => { set({ toast }); setTimeout(() => get().toast === toast && set({ toast: null }), 3400); },
 }));
 
@@ -142,6 +151,7 @@ export async function loadState() {
     const own = (saved.modules ?? []).filter((m: Module) => m.source === 'user');
     // Migrate state saved by older builds so nothing crashes on missing fields.
     saved.profiles = (saved.profiles ?? []).map((p: any) => ({ role: 'student', birthYear: new Date().getFullYear() - 15, ...p, consent: p.consent === 'verified' || p.consent === 'withdrawn' ? p.consent : 'guest' }));
+    saved.classes = (saved.classes ?? []).map((c: any) => ({ teacherKey: Math.random().toString(36).slice(2, 10), ...c }));
     saved.data = Object.fromEntries(Object.entries(saved.data ?? {}).map(([k, v]: any) => [k, { ...emptyData(), ...v, signals: v.signals ? { canStudyYears: 4, canRelocate: 'maybe', familyExpectation: [], homeHelpers: [], freeText: [], updatedBy: 'guided', ...v.signals } : null, attempts: (v.attempts ?? []).map((a: any) => ({ optionId: '', ms: 0, ...a })) }]));
     useStore.setState({ ...saved, classes: saved.classes ?? [], recs: saved.recs ?? [], modules: [...SEED_MODULES, ...own], ready: true, locked: false });
     if (saved.activeId) useStore.getState().selectProfile(saved.activeId);

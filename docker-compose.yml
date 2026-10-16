@@ -1,87 +1,18 @@
-version: "3.9"
-
+# One command: docker compose up --build
+# Hub on :8000 (API docs /docs, portal /portal). Ollama serves an open-weight model for grounded AI.
 services:
-  db:
-    image: pgvector/pgvector:pg16
-    restart: unless-stopped
+  hub:
+    build: ./server
+    ports: ["8000:8000"]
     environment:
-      POSTGRES_USER: vazhi
-      POSTGRES_PASSWORD: vazhipass
-      POSTGRES_DB: vazhi
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-    ports:
-      - "5432:5432"
-
-  redis:
-    image: redis:7-alpine
-    restart: unless-stopped
-    ports:
-      - "6379:6379"
-
-  minio:
-    image: minio/minio:latest
-    restart: unless-stopped
-    command: server /data --console-address ":9001"
-    environment:
-      MINIO_ROOT_USER: vazhiminio
-      MINIO_ROOT_PASSWORD: vazhiminio123
-    volumes:
-      - miniodata:/data
-    ports:
-      - "9000:9000"
-      - "9001:9001"
-
-  api:
-    build:
-      context: ./api
-      dockerfile: Dockerfile
-    restart: unless-stopped
-    depends_on:
-      - db
-      - redis
-      - minio
-    environment:
-      DATABASE_URL: postgresql+asyncpg://vazhi:vazhipass@db:5432/vazhi
-      REDIS_URL: redis://redis:6379/0
-      MINIO_ENDPOINT: minio:9000
-      MINIO_ACCESS_KEY: vazhiminio
-      MINIO_SECRET_KEY: vazhiminio123
-      MINIO_BUCKET: vazhi-content
-      SECRET_KEY: changeme-in-production-super-secret-key
-      BHASHINI_API_KEY: ${BHASHINI_API_KEY:-}
-      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
-      LLM_PROVIDER: ${LLM_PROVIDER:-groq}
-      LLM_API_KEY: ${LLM_API_KEY:-}
-      LLM_MODEL: ${LLM_MODEL:-llama3-8b-8192}
-      DEBUG: "true"
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./api:/app
-      - ./content:/content
-
-  web:
-    build:
-      context: ./web
-      dockerfile: Dockerfile
-    restart: unless-stopped
-    depends_on:
-      - api
-    ports:
-      - "3000:3000"
-    environment:
-      VITE_API_BASE_URL: http://localhost:8000
-
-  content_compiler:
-    build:
-      context: ./content
-      dockerfile: Dockerfile
-    volumes:
-      - ./content:/content
-      - ./app/assets/db:/output
-    command: python compiler.py --output /output
-
-volumes:
-  pgdata:
-  miniodata:
+      VAZHI_SECRET: change-me
+      VAZHI_ADMIN_KEY: change-me-too
+      LLM_BASE_URL: http://ollama:11434/v1
+      LLM_MODEL: qwen2.5:3b-instruct
+    volumes: ["hubdata:/data", "whisper:/srv/models"]
+    depends_on: [ollama]
+  ollama:
+    image: ollama/ollama
+    volumes: ["ollama:/root/.ollama"]
+    # first run: docker compose exec ollama ollama pull qwen2.5:3b-instruct
+volumes: { hubdata: {}, whisper: {}, ollama: {} }

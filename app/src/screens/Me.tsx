@@ -8,6 +8,9 @@ import { HELPLINES, rankCareers } from '../engine';
 import { LANGS, speak, speakGreeting } from '../voice';
 import { syncBlocked, syncLabel, syncNow } from '../sync';
 import { PackCard } from './PackCard';
+import QRCode from 'react-native-qrcode-svg';
+import { LinearGradient } from 'expo-linear-gradient';
+import { defaultHub, hubBase, hubFetch, hubPost } from '../hub';
 
 const Row = ({ icon, label, sub, onPress, bg = C.primarySoft, color = C.primary }: any) => (
   <Card onPress={onPress} style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
@@ -51,6 +54,7 @@ export function Me() {
       <Row icon="hammer" label="Try a job" sub="2-minute activities" onPress={() => push('tryits')} bg={C.plumSoft} color={C.plum} />
       <Row icon="lock-closed" label="What we know about me" sub="See it and delete it" onPress={() => push('privacy')} bg={C.infoSoft} color={C.info} />
 
+      <HubCard />
       <Card style={{ gap: 8 }}>
         <Text style={T.h3}>Sync</Text>
         <Text style={T.small}>{syncLabel(s.lastSync)} · {waiting} item(s) waiting{syncBlocked(p) ? ' for guardian consent' : ''}.</Text>
@@ -75,6 +79,25 @@ export function Me() {
       <Btn label="Switch person" variant="ghost" icon="swap-horizontal" onPress={() => selectProfile(null)} />
       <Btn label="Delete my data" variant="danger" icon="trash" onPress={() => Alert.alert('Delete all your data?', 'This removes your profile and progress from this phone right away. If you synced before, deletion is also queued for the server.', [{ text: 'Cancel', style: 'cancel' }, { text: 'Delete', style: 'destructive', onPress: () => removeProfile(p.id) }])} />
     </Screen>
+  );
+}
+
+function HubCard() {
+  const { hubUrl, hubOnline, set, say } = useStore();
+  const [url, setUrl] = useState(hubUrl || defaultHub());
+  const [info, setInfo] = useState<string>('');
+  const test = async () => {
+    set({ hubUrl: url.trim() });
+    try { const h = await hubFetch<any>('/health', {}, 4000); const a = await hubFetch<any>('/v1/ai/status', {}, 4000); setInfo(`AI: ${a.provider === 'mlx' ? 'open model ' + String(a.model).split('/').pop() : a.provider} · speech: ${h.stt} · ${a.docs_indexed} records indexed`); say('Connected to the Vazhi Hub.'); }
+    catch { setInfo(''); say('Could not reach the hub. Check the address and that the server is running.'); }
+  };
+  return (
+    <Card style={{ gap: 8 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}><IconBadge name={hubOnline ? 'cloud-done' : 'server'} bg={hubOnline ? C.goodSoft : C.infoSoft} color={hubOnline ? C.good : C.info} /><View style={{ flex: 1 }}><Text style={T.h3}>Vazhi Hub</Text><Text style={T.small}>Sync, speech, grounded AI and partner listings. Optional: the app works without it.</Text></View></View>
+      <Input value={url} onChangeText={setUrl} autoCapitalize="none" autoCorrect={false} placeholder="http://192.168.1.10:8000" />
+      <Btn variant="soft" icon="pulse" label="Save and test" onPress={test} />
+      {!!info && <Text style={[T.small, { color: C.good, fontWeight: '700' }]}>{info}</Text>}
+    </Card>
   );
 }
 
@@ -113,7 +136,7 @@ export function DoorCard() {
   const data = useData();
   const { back, patch, say } = useStore();
   const [days, setDays] = useState(30);
-  const [shared, setShared] = useState<string | null>(null);
+  const [shared, setShared] = useState<{ token: string; until: string } | null>(null);
   const minor = isMinor(p);
   const mastered = concepts.filter((c) => conceptMastery(data.attempts, c.id).mastered);
   const shown = mastered.filter((c) => !data.hideSkills.includes(c.id));
@@ -121,31 +144,47 @@ export function DoorCard() {
   const top = data.signals ? rankCareers(careers, data.signals, Object.fromEntries(Object.entries(data.tryit).map(([k, v]) => [k, v.reaction]))).slice(0, 3) : [];
   const text = `${p.name}, Class ${p.classLevel} — Vazhi Door Card\nVerified skills: ${shown.map((c) => c.name_en).join(', ') || 'building skills'}\nEnjoyed trying: ${likes.map((t) => t.title).join(', ') || '—'}\nInterested in: ${top.map((t) => t.career.name.en).join(', ') || '—'}\nEndorsed by: ${data.endorsements.map((e) => `${e.by}: ${e.text}`).join('; ') || '—'}`;
   const canShare = !minor || p.consent === 'verified';
+  const share = async () => {
+    try {
+      const body = { profile_id: p.id, name: p.name, class_level: p.classLevel, days, skills: shown.map((c) => ({ id: c.id, name: c.name_en })), tryit: likes.map((t) => t.title), careers: top.map((t) => t.career.name.en), endorsements: data.endorsements.map((e) => `${e.by}: ${e.text}`) };
+      const r = await hubPost<any>('/v1/doorcard/shares', body, 8000);
+      setShared({ token: r.token, until: new Date(r.expires * 1000).toDateString() });
+    } catch { say('The hub is not reachable, so I will share the card as text.'); Share.share({ message: text }); }
+  };
   return (
     <Screen title="Door Card" onBack={back} hero subtitle="Your skills, owned by you">
-      <Card style={{ gap: 14, borderTopWidth: 6, borderTopColor: C.accent }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-          <Text style={{ fontSize: 52 }}>{p.avatar}</Text>
-          <View style={{ flex: 1 }}><Text style={T.h1}>{p.name}</Text><Text style={T.small}>Class {p.classLevel}</Text></View>
-          <Speak text={text.replace(/\n/g, '. ')} id="door" />
+      <LinearGradient colors={['#0A5C51', '#17A08A', '#F5A524']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 28, padding: 3 }}>
+        <View style={{ backgroundColor: '#FFFDF8', borderRadius: 26, padding: 18, gap: 14 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+            <View style={{ width: 70, height: 70, borderRadius: 24, backgroundColor: C.primarySoft, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 40 }}>{p.avatar}</Text></View>
+            <View style={{ flex: 1 }}><Text style={T.label}>VAZHI DOOR CARD</Text><Text style={T.h1}>{p.name}</Text><Text style={T.small}>Class {p.classLevel}</Text></View>
+            <Speak text={text.replace(/\n/g, '. ')} id="door" />
+          </View>
+          <View style={{ gap: 6 }}>
+            <Text style={T.label}>VERIFIED SKILLS</Text>
+            {mastered.length ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>{mastered.map((c) => <Chip key={c.id} label={c.name_en} icon={data.hideSkills.includes(c.id) ? 'eye-off' : 'ribbon'} on={!data.hideSkills.includes(c.id)} onPress={() => patch((d) => { d.hideSkills = d.hideSkills.includes(c.id) ? d.hideSkills.filter((x) => x !== c.id) : [...d.hideSkills, c.id]; })} />)}</View> : <Text style={T.small}>Master a lesson to earn your first skill.</Text>}
+            {mastered.length > 0 && <Text style={[T.small, { fontSize: 12 }]}>Tap a skill to hide or show it.</Text>}
+          </View>
+          <View style={{ gap: 6 }}><Text style={T.label}>ENJOYED TRYING</Text>{likes.length ? likes.map((t) => <Pill key={t.id} label={t.title} icon="happy" bg={C.plumSoft} color={C.plum} />) : <Text style={T.small}>Try a job to add highlights.</Text>}</View>
+          <View style={{ gap: 6 }}><Text style={T.label}>INTERESTED IN</Text>{top.length ? top.map((t) => <Pill key={t.career.id} label={t.career.name.en} icon="compass" />) : <Text style={T.small}>Answer the Discover questions.</Text>}</View>
+          <View style={{ gap: 6 }}><Text style={T.label}>TEACHER ENDORSEMENTS</Text>{data.endorsements.length ? data.endorsements.map((e, i) => <Pill key={i} label={`${e.by}: ${e.text}`} icon="ribbon" bg={C.goodSoft} color={C.good} />) : <Text style={T.small}>None yet.</Text>}</View>
+          {shared && (
+            <View style={{ alignItems: 'center', gap: 8, paddingTop: 6, borderTopWidth: 1, borderTopColor: C.line }}>
+              <QRCode value={`${hubBase()}/verify/${shared.token}`} size={150} color={C.primaryDark} backgroundColor="#FFFDF8" />
+              <Text style={T.small}>Scan to verify. Open Badges, signed. Valid until {shared.until}.</Text>
+            </View>
+          )}
+          <Text style={[T.small, { fontSize: 12 }]}>Marks, income and category are never shown.</Text>
         </View>
-        <View style={{ gap: 6 }}>
-          <Text style={T.h3}>Verified skills</Text>
-          {mastered.length ? mastered.map((c) => <Chip key={c.id} label={c.name_en} icon={data.hideSkills.includes(c.id) ? 'eye-off' : 'checkmark'} on={!data.hideSkills.includes(c.id)} onPress={() => patch((d) => { d.hideSkills = d.hideSkills.includes(c.id) ? d.hideSkills.filter((x) => x !== c.id) : [...d.hideSkills, c.id]; })} />) : <Text style={T.small}>Master a lesson to earn your first skill.</Text>}
-          {mastered.length > 0 && <Text style={T.small}>Tap a skill to hide or show it.</Text>}
-        </View>
-        <View style={{ gap: 6 }}><Text style={T.h3}>Enjoyed trying</Text>{likes.length ? likes.map((t) => <Pill key={t.id} label={t.title} icon="happy" bg={C.plumSoft} color={C.plum} />) : <Text style={T.small}>Try a job to add highlights.</Text>}</View>
-        <View style={{ gap: 6 }}><Text style={T.h3}>Interested in</Text>{top.length ? top.map((t) => <Pill key={t.career.id} label={t.career.name.en} icon="compass" />) : <Text style={T.small}>Answer the Discover questions.</Text>}</View>
-        <View style={{ gap: 6 }}><Text style={T.h3}>Teacher endorsements</Text>{data.endorsements.length ? data.endorsements.map((e, i) => <Pill key={i} label={`${e.by}: ${e.text}`} icon="ribbon" bg={C.goodSoft} color={C.good} />) : <Text style={T.small}>None yet.</Text>}</View>
-        <Text style={T.small}>Marks, income and category are never shown.</Text>
-      </Card>
+      </LinearGradient>
       {!canShare && <Notice icon="shield-checkmark" tone="warn" text="Sharing needs your guardian's consent because you are under 18. Ask your teacher to record the form." />}
       <Card style={{ gap: 8 }}>
         <Text style={T.h3}>Link lasts</Text>
         <View style={{ flexDirection: 'row', gap: 8 }}>{[7, 30, 90].map((d) => <Chip key={d} label={`${d} days`} on={days === d} onPress={() => setDays(d)} />)}</View>
-        {shared && <Notice icon="link" tone="good" text={`Shared card is active until ${shared}. Revoke any time.`}><Btn variant="ghost" label="Revoke link" onPress={() => { setShared(null); say('Link revoked.'); }} /></Notice>}
+        {shared && <Btn variant="danger" icon="close-circle" label="Revoke link" onPress={async () => { try { await hubFetch(`/v1/doorcard/${shared.token}`, { method: 'DELETE' }, 5000); } catch {} setShared(null); say('Link revoked.'); }} />}
       </Card>
-      <Btn label="Share my card" icon="share-social" disabled={!canShare} onPress={() => { Share.share({ message: text }); setShared(new Date(Date.now() + days * 86400000).toDateString()); }} />
+      <Btn label={shared ? 'Share again' : 'Create QR and share'} icon="qr-code" disabled={!canShare} onPress={share} />
+      <Btn variant="ghost" icon="share-social" label="Share as text" disabled={!canShare} onPress={() => Share.share({ message: text })} />
     </Screen>
   );
 }

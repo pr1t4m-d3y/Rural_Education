@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
 import { C, R } from '../theme';
-import { Bar, Btn, Card, Icon, IconBadge, Pill, Screen, Speak, T } from '../ui';
+import { Bar, Btn, Card, Confetti, Icon, IconBadge, Pill, Screen, Speak, T, tap } from '../ui';
 import { useData, useStore } from '../store';
 import { FAMILY_ICON, tryits } from '../data';
 import { Reaction } from '../engine';
@@ -53,7 +53,7 @@ export function TryItPlay({ params }: { params?: any }) {
     if (task.type === 'select') ok = picked === task.correct;
     if (task.type === 'calculate') ok = Number(num) === Number(task.answer);
     if (task.type === 'order') ok = order.length === task.items.length && order.every((v, k) => v === task.correct_order[k]);
-    setChecked(ok);
+    setChecked(ok); tap(ok ? 'good' : 'bad');
     if (ok) setScore((s) => s + 1);
   };
   const next = () => {
@@ -66,6 +66,7 @@ export function TryItPlay({ params }: { params?: any }) {
   if (done) {
     return (
       <Screen title="Nicely done!" onBack={back} hero>
+        <Confetti fire={pct >= 67 ? 1 : 0} />
         <Card style={{ alignItems: 'center', gap: 10 }}>
           <Text style={{ fontSize: 56 }}>{pct >= 67 ? '🌟' : '👍'}</Text>
           <Text style={T.h1}>{score} / {act.tasks.length}</Text>

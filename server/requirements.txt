@@ -1,0 +1,10 @@
+fastapi==0.115.*
+uvicorn[standard]==0.32.*
+python-multipart
+httpx
+rank-bm25
+faster-whisper
+av>=13,<16
+# Local open-weight LLM on Apple Silicon. Elsewhere set LLM_BASE_URL (Ollama, Groq, OpenRouter) or run extractive-only.
+mlx-lm; sys_platform == "darwin" and platform_machine == "arm64"
+pytest

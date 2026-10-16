@@ -1,0 +1,1079 @@
+[
+ {
+  "id": "opp_001",
+  "type": "scholarship",
+  "title": {
+   "en": "National Means-cum-Merit Scholarship (NMMS)",
+   "ta": "தேசிய மெரிட் உதவித்தொகை (NMMS)"
+  },
+  "eligibility_rules": {
+   "min_class": 8,
+   "max_class": 8,
+   "states": [
+    "TN",
+    "AP",
+    "KA",
+    "MH",
+    "UP",
+    "GJ",
+    "RJ",
+    "WB",
+    "OR",
+    "MP"
+   ],
+   "max_income_inr": 150000,
+   "school_type": "government"
+  },
+  "documents": [
+   "income_certificate",
+   "school_certificate",
+   "marksheet_class7",
+   "bank_passbook",
+   "aadhaar"
+  ],
+  "apply_url": "https://scholarships.gov.in",
+  "source_url": "https://scholarships.gov.in/public/schemeGuidelines/NMMS.pdf",
+  "deadline": "2026-11-30",
+  "valid_from": "2026-04-01",
+  "valid_to": "2027-03-31",
+  "state_scope": [],
+  "min_age": null,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.0",
+  "licence": "public_government",
+  "summary": "Pass the NMMS exam in Class 8, then apply on the National Scholarship Portal.",
+  "confidence": "draft",
+  "deadline_note": "Typical window. Confirm the date on the official portal.",
+  "benefit": "₹12,000 a year for Classes 9 to 12",
+  "families": []
+ },
+ {
+  "id": "opp_002",
+  "type": "scholarship",
+  "title": {
+   "en": "Post-Matric Scholarship for SC/ST Students",
+   "ta": "எஸ்சி/எஸ்டி மாணவர்களுக்கான மேல்நிலை உதவித்தொகை"
+  },
+  "eligibility_rules": {
+   "min_class": 11,
+   "max_class": 12,
+   "max_income_inr": 250000,
+   "categories": [
+    "SC",
+    "ST"
+   ]
+  },
+  "documents": [
+   "caste_certificate",
+   "income_certificate",
+   "marksheet",
+   "bank_passbook",
+   "aadhaar"
+  ],
+  "apply_url": "https://scholarships.gov.in",
+  "source_url": "https://socialjustice.gov.in/schemes/post-matric-scholarship",
+  "deadline": "2026-10-31",
+  "valid_from": "2026-04-01",
+  "valid_to": "2027-03-31",
+  "state_scope": [],
+  "min_age": null,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.0",
+  "licence": "public_government",
+  "summary": "Apply on the National Scholarship Portal each year.",
+  "confidence": "draft",
+  "deadline_note": "Typical window. Confirm the date on the official portal.",
+  "benefit": "Yearly support for SC/ST students in Class 11 and above",
+  "families": []
+ },
+ {
+  "id": "opp_003",
+  "type": "apprenticeship",
+  "title": {
+   "en": "NAPS Apprenticeship — Electrician Trade",
+   "ta": "NAPS பயிற்சி — மின்சாரவாளர் பாடம்"
+  },
+  "eligibility_rules": {
+   "min_class": 10,
+   "min_age": 14
+  },
+  "documents": [
+   "aadhaar",
+   "class10_certificate",
+   "bank_passbook"
+  ],
+  "apply_url": "https://apprenticeshipindia.gov.in",
+  "source_url": "https://apprenticeshipindia.gov.in/electrician",
+  "deadline": null,
+  "valid_from": "2026-04-01",
+  "valid_to": "2027-03-31",
+  "state_scope": [],
+  "min_age": 14,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.0",
+  "licence": "public_government",
+  "summary": "Register on the apprenticeship portal and apply to listed employers.",
+  "confidence": "draft",
+  "deadline_note": "Typical window. Confirm the date on the official portal.",
+  "benefit": "Paid on-the-job training with a monthly stipend",
+  "families": []
+ },
+ {
+  "id": "opp_004",
+  "type": "scheme",
+  "title": {
+   "en": "Pradhan Mantri Kaushal Vikas Yojana (PMKVY 4.0)",
+   "ta": "பிரதமர் கௌஸல் விகாஸ் யோஜனா"
+  },
+  "eligibility_rules": {
+   "min_age": 15
+  },
+  "documents": [
+   "aadhaar",
+   "bank_passbook"
+  ],
+  "apply_url": "https://skillindiadigital.gov.in",
+  "source_url": "https://pmkvyofficial.org",
+  "deadline": null,
+  "valid_from": "2026-04-01",
+  "valid_to": "2027-03-31",
+  "state_scope": [],
+  "min_age": 15,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.0",
+  "licence": "public_government",
+  "summary": "Find a training centre and enrol through the Skill India portal.",
+  "confidence": "draft",
+  "deadline_note": "Typical window. Confirm the date on the official portal.",
+  "benefit": "Free short skill courses and certificates",
+  "families": []
+ },
+ {
+  "id": "opp_ntse",
+  "type": "scholarship",
+  "title": {
+   "en": "NTSE National Talent Search Scholarship"
+  },
+  "benefit": "Monthly scholarship for talented students, from Class 11 to PhD",
+  "summary": "Take the state-level stage in Class 10, then the national stage.",
+  "eligibility_rules": {
+   "min_class": 10,
+   "max_class": 10
+  },
+  "documents": [
+   "marksheet",
+   "school_certificate",
+   "aadhaar"
+  ],
+  "apply_url": "https://ncert.nic.in/national-talent-examination.php",
+  "source_url": "https://ncert.nic.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": null,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "*"
+  ],
+  "applies_when": null
+ },
+ {
+  "id": "opp_prematric_sc",
+  "type": "scholarship",
+  "title": {
+   "en": "Pre-Matric Scholarship for SC Students"
+  },
+  "benefit": "Yearly support for Classes 9 and 10",
+  "summary": "Apply on the National Scholarship Portal.",
+  "eligibility_rules": {
+   "min_class": 9,
+   "max_class": 10,
+   "max_income_inr": 250000,
+   "categories": [
+    "SC"
+   ]
+  },
+  "documents": [
+   "caste_certificate",
+   "income_certificate",
+   "marksheet",
+   "bank_passbook",
+   "aadhaar"
+  ],
+  "apply_url": "https://scholarships.gov.in",
+  "source_url": "https://socialjustice.gov.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": null,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "*"
+  ],
+  "applies_when": null
+ },
+ {
+  "id": "opp_yasasvi",
+  "type": "scholarship",
+  "title": {
+   "en": "PM YASASVI Scholarship (OBC / EBC / DNT)"
+  },
+  "benefit": "Yearly scholarship for Classes 9 to 12",
+  "summary": "Apply on the National Scholarship Portal.",
+  "eligibility_rules": {
+   "min_class": 9,
+   "max_class": 12,
+   "max_income_inr": 250000,
+   "categories": [
+    "OBC"
+   ]
+  },
+  "documents": [
+   "caste_certificate",
+   "income_certificate",
+   "marksheet",
+   "bank_passbook",
+   "aadhaar"
+  ],
+  "apply_url": "https://scholarships.gov.in",
+  "source_url": "https://yet.nta.ac.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": null,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "*"
+  ],
+  "applies_when": null
+ },
+ {
+  "id": "opp_pudhumai",
+  "type": "scholarship",
+  "title": {
+   "en": "Pudhumai Penn (Tamil Nadu)"
+  },
+  "benefit": "₹1,000 a month for girls who studied in government schools and join college, diploma or ITI",
+  "summary": "Apply through your college when you join higher education.",
+  "eligibility_rules": {
+   "gender_required": "female"
+  },
+  "documents": [
+   "school_certificate",
+   "bank_passbook",
+   "aadhaar"
+  ],
+  "apply_url": "https://pudhumaipenn.tn.gov.in",
+  "source_url": "https://www.tn.gov.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [
+   "TN"
+  ],
+  "min_age": null,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "*"
+  ],
+  "applies_when": "Applies when you join college, a diploma or an ITI"
+ },
+ {
+  "id": "opp_csss",
+  "type": "scholarship",
+  "title": {
+   "en": "Central Sector Scholarship (top Class 12 marks)"
+  },
+  "benefit": "Yearly scholarship for college for top Class 12 board scorers",
+  "summary": "Apply on the National Scholarship Portal after Class 12.",
+  "eligibility_rules": {
+   "min_class": 12,
+   "max_income_inr": 450000
+  },
+  "documents": [
+   "marksheet",
+   "income_certificate",
+   "bank_passbook",
+   "aadhaar"
+  ],
+  "apply_url": "https://scholarships.gov.in",
+  "source_url": "https://dhe.gov.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": null,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "*"
+  ],
+  "applies_when": "Applies after Class 12"
+ },
+ {
+  "id": "opp_inspire",
+  "type": "scholarship",
+  "title": {
+   "en": "INSPIRE-SHE Scholarship (for basic sciences)"
+  },
+  "benefit": "Scholarship for top Class 12 scorers who take a science degree",
+  "summary": "Apply on the INSPIRE portal after Class 12.",
+  "eligibility_rules": {
+   "min_class": 12
+  },
+  "documents": [
+   "marksheet",
+   "bank_passbook",
+   "aadhaar"
+  ],
+  "apply_url": "https://online-inspire.gov.in",
+  "source_url": "https://dst.gov.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": null,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "software_tech",
+   "healthcare_support"
+  ],
+  "applies_when": "Applies after Class 12"
+ },
+ {
+  "id": "opp_pragati",
+  "type": "scholarship",
+  "title": {
+   "en": "AICTE Pragati Scholarship for Girls"
+  },
+  "benefit": "Support for girls in technical diploma and degree courses",
+  "summary": "Apply on the National Scholarship Portal after joining an AICTE-approved college.",
+  "eligibility_rules": {
+   "gender_required": "female",
+   "min_class": 12,
+   "max_income_inr": 800000
+  },
+  "documents": [
+   "marksheet",
+   "income_certificate",
+   "bank_passbook",
+   "aadhaar"
+  ],
+  "apply_url": "https://scholarships.gov.in",
+  "source_url": "https://www.aicte-india.org",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": null,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "civil_supervisor",
+   "software_tech",
+   "ev_technician"
+  ],
+  "applies_when": "Applies when you join a technical college"
+ },
+ {
+  "id": "opp_vidyalakshmi",
+  "type": "scheme",
+  "title": {
+   "en": "Vidya Lakshmi Education Loan Portal"
+  },
+  "benefit": "Education loan applications to many banks in one place",
+  "summary": "Choose a course, apply to banks, and track the application.",
+  "eligibility_rules": {
+   "min_class": 12
+  },
+  "documents": [
+   "marksheet",
+   "income_certificate",
+   "aadhaar"
+  ],
+  "apply_url": "https://www.vidyalakshmi.co.in",
+  "source_url": "https://www.vidyalakshmi.co.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": null,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "nursing",
+   "software_tech",
+   "civil_supervisor",
+   "pharmacy"
+  ],
+  "applies_when": "Applies when you join college"
+ },
+ {
+  "id": "opp_vishwakarma",
+  "type": "scheme",
+  "title": {
+   "en": "PM Vishwakarma (for artisans)"
+  },
+  "benefit": "Training with daily stipend, toolkit support and low-interest loans for traditional trades",
+  "summary": "Register at a Common Service Centre or on the portal. Age 18 or above.",
+  "eligibility_rules": {
+   "min_age": 18
+  },
+  "documents": [
+   "aadhaar",
+   "bank_passbook"
+  ],
+  "apply_url": "https://pmvishwakarma.gov.in",
+  "source_url": "https://pmvishwakarma.gov.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": 18,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "artisan",
+   "tailoring_design"
+  ],
+  "applies_when": null
+ },
+ {
+  "id": "opp_mudra",
+  "type": "scheme",
+  "title": {
+   "en": "Mudra Loan (small business loan)"
+  },
+  "benefit": "Loans for small businesses with no collateral for the smallest category",
+  "summary": "Apply at any bank, microfinance institution or on the Mudra portal.",
+  "eligibility_rules": {
+   "min_age": 18
+  },
+  "documents": [
+   "aadhaar",
+   "bank_passbook"
+  ],
+  "apply_url": "https://www.mudra.org.in",
+  "source_url": "https://www.mudra.org.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": 18,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "retail_business",
+   "tailoring_design",
+   "dairy_entrepreneur",
+   "beautician_wellness",
+   "ecommerce_seller",
+   "accounts_assistant",
+   "cook_hospitality",
+   "bank_mitra"
+  ],
+  "applies_when": null
+ },
+ {
+  "id": "opp_pmegp",
+  "type": "scheme",
+  "title": {
+   "en": "PMEGP (loan with subsidy for new enterprises)"
+  },
+  "benefit": "Bank loan with a government subsidy to start a small business",
+  "summary": "Apply on the KVIC PMEGP portal. Age 18 or above.",
+  "eligibility_rules": {
+   "min_age": 18
+  },
+  "documents": [
+   "aadhaar",
+   "bank_passbook"
+  ],
+  "apply_url": "https://www.kviconline.gov.in/pmegpeportal",
+  "source_url": "https://www.kviconline.gov.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": 18,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "retail_business",
+   "dairy_entrepreneur",
+   "artisan",
+   "tailoring_design",
+   "agri_tech"
+  ],
+  "applies_when": null
+ },
+ {
+  "id": "opp_pmkvy",
+  "type": "scheme",
+  "title": {
+   "en": "PMKVY 4.0 Short-term Skill Training"
+  },
+  "benefit": "Free short courses with a certificate in many trades",
+  "summary": "Find a training centre on the Skill India portal and enrol. Ages 15 to 45.",
+  "eligibility_rules": {
+   "min_age": 15,
+   "max_age": 45
+  },
+  "documents": [
+   "aadhaar",
+   "bank_passbook"
+  ],
+  "apply_url": "https://www.skillindiadigital.gov.in",
+  "source_url": "https://www.skillindiadigital.gov.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": 15,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "solar_technician",
+   "mobile_repair",
+   "cook_hospitality",
+   "data_support",
+   "accounts_assistant",
+   "healthcare_support",
+   "beautician_wellness",
+   "tailoring_design"
+  ],
+  "applies_when": null
+ },
+ {
+  "id": "opp_ddugky",
+  "type": "scheme",
+  "title": {
+   "en": "DDU-GKY (rural youth skilling with placement)"
+  },
+  "benefit": "Free training and placement support for rural youth",
+  "summary": "Find a training centre near you and register. Ages 15 to 35.",
+  "eligibility_rules": {
+   "min_age": 15,
+   "max_age": 35
+  },
+  "documents": [
+   "aadhaar",
+   "bank_passbook",
+   "income_certificate"
+  ],
+  "apply_url": "https://ddugky.gov.in",
+  "source_url": "https://ddugky.gov.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": 15,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "data_support",
+   "cook_hospitality",
+   "healthcare_support",
+   "solar_technician"
+  ],
+  "applies_when": null
+ },
+ {
+  "id": "opp_jss",
+  "type": "scheme",
+  "title": {
+   "en": "Jan Shikshan Sansthan (local vocational courses)"
+  },
+  "benefit": "Low-cost local skill courses, especially for those with less formal schooling",
+  "summary": "Visit your district Jan Shikshan Sansthan.",
+  "eligibility_rules": {
+   "min_age": 15
+  },
+  "documents": [
+   "aadhaar"
+  ],
+  "apply_url": "https://www.education.gov.in",
+  "source_url": "https://www.education.gov.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": 15,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "tailoring_design",
+   "beautician_wellness",
+   "artisan",
+   "cook_hospitality"
+  ],
+  "applies_when": null
+ },
+ {
+  "id": "opp_nm",
+  "type": "scheme",
+  "title": {
+   "en": "Naan Mudhalvan (Tamil Nadu skilling)"
+  },
+  "benefit": "Free skill courses with certificates, linked to jobs",
+  "summary": "Register with your school or college or on the portal.",
+  "eligibility_rules": {},
+  "documents": [
+   "aadhaar"
+  ],
+  "apply_url": "https://www.naanmudhalvan.tn.gov.in",
+  "source_url": "https://www.naanmudhalvan.tn.gov.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [
+   "TN"
+  ],
+  "min_age": null,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "*"
+  ],
+  "applies_when": null
+ },
+ {
+  "id": "opp_tn75",
+  "type": "scheme",
+  "title": {
+   "en": "7.5% reservation for government school students (Tamil Nadu)"
+  },
+  "benefit": "Reserved seats in medical, engineering and other professional courses",
+  "summary": "Apply when you join a professional course, with your study certificate.",
+  "eligibility_rules": {},
+  "documents": [
+   "school_certificate",
+   "marksheet"
+  ],
+  "apply_url": "https://www.tn.gov.in",
+  "source_url": "https://www.tn.gov.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [
+   "TN"
+  ],
+  "min_age": null,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "nursing",
+   "pharmacy",
+   "lab_technician",
+   "civil_supervisor",
+   "software_tech"
+  ],
+  "applies_when": "Applies when you apply to professional courses"
+ },
+ {
+  "id": "opp_ncs",
+  "type": "scheme",
+  "title": {
+   "en": "National Career Service portal"
+  },
+  "benefit": "Free job and internship listings, and career counselling",
+  "summary": "Create a profile and search by district.",
+  "eligibility_rules": {
+   "min_age": 14
+  },
+  "documents": [
+   "aadhaar"
+  ],
+  "apply_url": "https://www.ncs.gov.in",
+  "source_url": "https://www.ncs.gov.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": 14,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "*"
+  ],
+  "applies_when": null
+ },
+ {
+  "id": "opp_pmgdisha",
+  "type": "scheme",
+  "title": {
+   "en": "PMGDISHA (free digital literacy)"
+  },
+  "benefit": "Free basic digital skills for rural families",
+  "summary": "Find a training centre at your Common Service Centre.",
+  "eligibility_rules": {
+   "min_age": 14,
+   "max_age": 60
+  },
+  "documents": [
+   "aadhaar"
+  ],
+  "apply_url": "https://www.pmgdisha.in",
+  "source_url": "https://www.pmgdisha.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": 14,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "data_support",
+   "ecommerce_seller",
+   "bank_mitra"
+  ],
+  "applies_when": null
+ },
+ {
+  "id": "opp_kvk",
+  "type": "scheme",
+  "title": {
+   "en": "Krishi Vigyan Kendra (free farm courses)"
+  },
+  "benefit": "Free short courses in farming, dairy and farm business",
+  "summary": "Visit your district KVK.",
+  "eligibility_rules": {},
+  "documents": [],
+  "apply_url": "https://kvk.icar.gov.in",
+  "source_url": "https://kvk.icar.gov.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": null,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "agri_tech",
+   "dairy_entrepreneur",
+   "drone_pilot"
+  ],
+  "applies_when": null
+ },
+ {
+  "id": "opp_swayam",
+  "type": "scheme",
+  "title": {
+   "en": "SWAYAM (free online courses)"
+  },
+  "benefit": "Free online courses from Class 9 to postgraduate level, with optional certificates",
+  "summary": "Create an account and enrol.",
+  "eligibility_rules": {
+   "min_class": 9
+  },
+  "documents": [],
+  "apply_url": "https://swayam.gov.in",
+  "source_url": "https://swayam.gov.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": null,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "*"
+  ],
+  "applies_when": null
+ },
+ {
+  "id": "opp_rseti",
+  "type": "scheme",
+  "title": {
+   "en": "RSETI (free self-employment training)"
+  },
+  "benefit": "Free residential training for rural youth who want to start a business",
+  "summary": "Apply at your district RSETI. Ages 18 to 45.",
+  "eligibility_rules": {
+   "min_age": 18,
+   "max_age": 45
+  },
+  "documents": [
+   "aadhaar",
+   "bank_passbook"
+  ],
+  "apply_url": "https://nird.org.in",
+  "source_url": "https://nird.org.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": 18,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "retail_business",
+   "tailoring_design",
+   "beautician_wellness",
+   "dairy_entrepreneur",
+   "mobile_repair",
+   "bank_mitra"
+  ],
+  "applies_when": null
+ },
+ {
+  "id": "opp_naps",
+  "type": "apprenticeship",
+  "title": {
+   "en": "NAPS Apprenticeship (any trade)"
+  },
+  "benefit": "Paid apprenticeship. The government helps pay part of the stipend",
+  "summary": "Register on the apprenticeship portal and apply to listed employers.",
+  "eligibility_rules": {
+   "min_age": 14
+  },
+  "documents": [
+   "aadhaar",
+   "bank_passbook",
+   "marksheet"
+  ],
+  "apply_url": "https://www.apprenticeshipindia.gov.in",
+  "source_url": "https://www.apprenticeshipindia.gov.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": 14,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "electrician_technician",
+   "auto_mechanic",
+   "welder",
+   "ev_technician",
+   "cook_hospitality",
+   "civil_supervisor"
+  ],
+  "applies_when": null
+ },
+ {
+  "id": "opp_nats",
+  "type": "apprenticeship",
+  "title": {
+   "en": "NATS Apprenticeship (diploma and degree)"
+  },
+  "benefit": "Paid apprenticeship for diploma and graduate students",
+  "summary": "Register on the NATS portal.",
+  "eligibility_rules": {
+   "min_class": 12,
+   "min_age": 18
+  },
+  "documents": [
+   "aadhaar",
+   "marksheet",
+   "bank_passbook"
+  ],
+  "apply_url": "https://nats.education.gov.in",
+  "source_url": "https://nats.education.gov.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": 18,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "civil_supervisor",
+   "software_tech",
+   "nursing"
+  ],
+  "applies_when": null
+ },
+ {
+  "id": "opp_agniveer",
+  "type": "scheme",
+  "title": {
+   "en": "Agniveer Recruitment (Armed Forces)"
+  },
+  "benefit": "Four-year paid service with training",
+  "summary": "Read the yearly notice, register and take the exam and fitness tests.",
+  "eligibility_rules": {
+   "min_class": 10,
+   "min_age": 17,
+   "max_age": 21
+  },
+  "documents": [
+   "aadhaar",
+   "marksheet",
+   "school_certificate"
+  ],
+  "apply_url": "https://joinindianarmy.nic.in",
+  "source_url": "https://joinindianarmy.nic.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [],
+  "min_age": 17,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "defence_police"
+  ],
+  "applies_when": null
+ },
+ {
+  "id": "opp_iti_adm",
+  "type": "scheme",
+  "title": {
+   "en": "ITI Admissions (Tamil Nadu)"
+  },
+  "benefit": "Low-cost trade training after Class 8 or 10",
+  "summary": "Apply on the state ITI admission portal when admissions open each year.",
+  "eligibility_rules": {
+   "min_class": 8
+  },
+  "documents": [
+   "marksheet",
+   "school_certificate",
+   "aadhaar"
+  ],
+  "apply_url": "https://skilltraining.tn.gov.in",
+  "source_url": "https://skilltraining.tn.gov.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [
+   "TN"
+  ],
+  "min_age": null,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "electrician_technician",
+   "auto_mechanic",
+   "welder",
+   "ev_technician",
+   "cook_hospitality"
+  ],
+  "applies_when": null
+ },
+ {
+  "id": "opp_poly_adm",
+  "type": "scheme",
+  "title": {
+   "en": "Polytechnic Admissions (Tamil Nadu)"
+  },
+  "benefit": "3-year diploma after Class 10, low fees",
+  "summary": "Apply on the state polytechnic admission portal.",
+  "eligibility_rules": {
+   "min_class": 10
+  },
+  "documents": [
+   "marksheet",
+   "school_certificate",
+   "aadhaar"
+  ],
+  "apply_url": "https://www.tngptc.in",
+  "source_url": "https://www.tngptc.in",
+  "deadline": null,
+  "valid_from": null,
+  "valid_to": null,
+  "state_scope": [
+   "TN"
+  ],
+  "min_age": null,
+  "last_verified_at": null,
+  "verified_by": "needs human verification",
+  "content_version": "1.1",
+  "licence": "public_government",
+  "confidence": "draft",
+  "families": [
+   "civil_supervisor",
+   "agri_tech",
+   "electrician_technician"
+  ],
+  "applies_when": null
+ }
+]

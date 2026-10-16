@@ -1,0 +1,34 @@
+[
+ {
+  "id": "org_gst",
+  "name": "Gramin Skills Trust (demo NGO)",
+  "kind": "ngo",
+  "district": "Madurai",
+  "verified": true,
+  "demo": true
+ },
+ {
+  "id": "org_bwe",
+  "name": "BrightWire Electricals (demo employer)",
+  "kind": "employer",
+  "district": "Madurai",
+  "verified": true,
+  "demo": true
+ },
+ {
+  "id": "org_sds",
+  "name": "Sevai Digital Services (demo CSC network)",
+  "kind": "employer",
+  "district": "Salem",
+  "verified": true,
+  "demo": true
+ },
+ {
+  "id": "org_thf",
+  "name": "Thendral Foundation (demo CSR sponsor)",
+  "kind": "sponsor",
+  "district": "Chennai",
+  "verified": true,
+  "demo": true
+ }
+]

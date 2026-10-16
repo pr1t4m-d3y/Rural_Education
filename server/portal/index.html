@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vazhi Hub Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF6EE;--ink:#16212B;--mut:#68717D;--line:#EDE3D3;--p:#0E7C6B;--pd:#085A4E;--ps:#D3F2E9;--a:#F5A524;--as:#FFEFCC;--bad:#E04848;--bs:#FDE6E4;--good:#16A34A;--gs:#DDF5E4;--plum:#7C4DDB;--pls:#EDE6FC;--card:#fff;--sh:0 10px 30px rgba(92,74,42,.12)}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1B1F;--ink:#EAF2F0;--mut:#9DB0AE;--line:#24373A;--card:#162529;--ps:#12403A;--as:#3A2E10;--gs:#12351F;--bs:#3A1B1B;--pls:#2A2146}}
+*{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#0A5C51,#17A08A);color:#fff;padding:28px 20px 70px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-40px;top:-40px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#ffffff33 2px,transparent 3px) 0 0/26px 26px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}.hd{display:flex;align-items:center;gap:14px;max-width:1080px;margin:0 auto}
+.logo{width:48px;height:48px;border-radius:16px;background:#fff;color:var(--pd);display:grid;place-items:center;font-weight:800;font-size:22px}
+h1{margin:0;font-size:30px;letter-spacing:-.8px}.sub{opacity:.85;font-weight:500}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:-34px auto 0;max-width:1080px;padding:0 20px;position:relative;z-index:2}
+nav button{border:0;background:var(--card);color:var(--ink);padding:12px 18px;border-radius:18px;font:inherit;font-weight:700;cursor:pointer;box-shadow:var(--sh)}
+nav button.on{background:var(--p);color:#fff}
+main{max-width:1080px;margin:22px auto 60px;padding:0 20px;display:grid;gap:18px}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:var(--sh)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+h2{margin:0 0 6px;font-size:20px}h3{margin:0 0 4px}.m{color:var(--mut);font-size:14px}.pill{display:inline-block;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--ps);color:var(--pd);margin:2px 4px 2px 0}
+.pill.a{background:var(--as);color:#8A5A06}.pill.b{background:var(--bs);color:var(--bad)}.pill.g{background:var(--gs);color:var(--good)}.pill.p{background:var(--pls);color:var(--plum)}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin:4px 0 10px}
+label{font-size:12px;font-weight:800;letter-spacing:.8px;color:var(--mut)}
+.btn{border:0;border-radius:99px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#0A5C51,#17A08A);color:#fff}.btn.s{background:var(--ps);color:var(--pd)}.btn.r{background:var(--bs);color:var(--bad)}
+table{border-collapse:separate;border-spacing:4px;width:100%}th{font-size:11px;color:var(--mut);text-align:center}td.c{text-align:center;border-radius:10px;font-weight:800;font-size:12px;padding:10px 4px}
+.hi{background:var(--gs);color:var(--good)}.mid{background:var(--as);color:#8A5A06}.lo{background:var(--bs);color:var(--bad)}.no{background:var(--bg);color:var(--mut)}
+.big{font-size:40px;font-weight:800;letter-spacing:-1px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}code,pre{background:var(--bg);border-radius:12px;padding:2px 6px;font-size:13px}pre{padding:14px;overflow:auto}
+.hidden{display:none}.tag{font-size:11px;font-weight:800;color:var(--mut);letter-spacing:1px}
+</style></head><body>
+<header><div class="hd"><div class="logo">V</div><div><h1>Vazhi Hub</h1><div class="sub">Open APIs, teacher dashboard, partner portal and impact for rural learning-to-livelihood</div></div></div></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<script>
+const $=(s,r=document)=>r.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const api=async(p,o={})=>{const r=await fetch(p,o);const t=await r.text();let j;try{j=JSON.parse(t)}catch{j=t}if(!r.ok)throw Object.assign(new Error(j.detail||r.status),{status:r.status});return j};
+const J=(b)=>({method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
+const TABS=[['home','Overview'],['teacher','Teacher'],['partner','Partners'],['listings','Listings'],['sponsor','Sponsors & impact'],['admin','Admin'],['dev','Developers']];
+let tab=localStorage.tab||'home';const S={teacher:JSON.parse(localStorage.teacher||'null'),partner:JSON.parse(localStorage.partner||'null'),admin:localStorage.admin||''};
+function nav(){ $('#nav').innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${l}</button>`).join('') }
+function go(k){tab=k;localStorage.tab=k;nav();render()}
+async function render(){const m=$('#main');m.innerHTML='<div class="card m">Loading…</div>';try{m.innerHTML=await VIEWS[tab]()}catch(e){m.innerHTML=`<div class="card"><h2>Something went wrong</h2><p class="m">${esc(e.message)}</p></div>`}}
+const cell=v=>v===undefined?'<td class="c no">–</td>':`<td class="c ${v>=75?'hi':v>=40?'mid':'lo'}">${v>=75?'●':v>=40?'▲':'■'} ${v}</td>`;
+const VIEWS={
+async home(){const [mf,im,ai]=await Promise.all([api('/v1/content/manifest'),api('/v1/metrics/impact?suppress=false'),api('/v1/ai/status')]);
+ return `<div class="grid">
+ <div class="card"><div class="tag">VERIFIED NEXT STEP · 30 DAYS</div><div class="big">${im.verified_next_step_students}</div><div class="m">students enrolled, ticked a checklist with a reminder, accepted a recommendation or applied</div></div>
+ <div class="card"><div class="tag">STUDENTS WITH CONSENT</div><div class="big">${im.active_students}</div><div class="m">minors appear only after a guardian form is recorded</div></div>
+ <div class="card"><div class="tag">EXPLORED VOCATIONAL / NON-STEM</div><div class="big">${im.explored_vocational_or_non_stem}</div><div class="m">students who opened at least one such career</div></div>
+ <div class="card"><div class="tag">GROUNDED AI</div><div class="big" style="font-size:22px">${esc(ai.provider==='mlx'?'Open model, local':ai.provider)}</div><div class="m">${esc(ai.model||'')} · ${ai.docs_indexed} records indexed</div></div></div>
+ <div class="card"><h2>How the pieces connect</h2><p class="m">Student app (offline-first) → syncs idempotent ops to this hub → teachers see a consent-gated heatmap → partners list opportunities that students see by age → sponsors see anonymous totals. AI explains and cites sources; rules decide eligibility.</p>
+ <div class="row">${mf.packs.map(p=>`<span class="pill">${p.id} · ${p.count}</span>`).join('')}</div></div>
+ <div class="card"><h2>Ask the knowledge base</h2><input id="q" placeholder="e.g. Which scholarship can a girl in Tamil Nadu get for college?"><button class="btn" onclick="ask()">Ask</button><div id="ans" class="m" style="margin-top:12px"></div></div>`},
+async teacher(){ if(!S.teacher) return `<div class="card" style="max-width:460px"><h2>Teacher dashboard</h2><p class="m">Sign in with the class code and teacher key shown in the app (Classes → your class).</p><label>CLASS CODE</label><input id="tc" placeholder="ABC234"><label>TEACHER KEY</label><input id="tk" type="password"><button class="btn" onclick="tlogin()">Open dashboard</button></div>`;
+ const d=await api(`/v1/classes/${S.teacher.code}/dashboard`,{headers:{'x-teacher-key':S.teacher.key}});
+ return `<div class="card"><div class="row"><div><h2>${esc(d.class.name)}</h2><div class="m">Code ${d.class.code} · ${d.students.length} student(s) · every view is audit-logged</div></div><span style="flex:1"></span><button class="btn s" onclick="S.teacher=null;localStorage.removeItem('teacher');render()">Sign out</button></div></div>
+ <div class="card"><h2>Class heatmap</h2><div class="m">Colour + shape + number, so it works for colour-blind teachers. ● strong ▲ growing ■ needs support</div><div style="overflow:auto"><table><tr><th style="text-align:left">Student</th>${d.concepts.map((c,i)=>`<th title="${esc(c.name)}">C${i+1}</th>`).join('')}</tr>
+ ${d.students.map(s=>s.consent?`<tr><td>${esc(s.avatar||'')} ${esc(s.name)}</td>${d.concepts.map(c=>cell(s.mastery[c.id])).join('')}</tr>`:`<tr><td>${esc(s.name)}</td><td colspan="${d.concepts.length}" class="m">Waiting for guardian consent to be recorded</td></tr>`).join('')}</table></div>
+ <div class="m">${d.concepts.map((c,i)=>`C${i+1} ${esc(c.name)}`).join(' · ')}</div></div>
+ <div class="grid"><div class="card"><h3>Top misconceptions this week</h3>${d.top_misconceptions.map(m=>`<p><span class="pill a">${esc(m.tag.replace(/_/g,' ').toLowerCase())}</span> ${m.count}×</p>`).join('')||'<p class="m">None yet</p>'}</div>
+ <div class="card"><h3>Who may need help</h3>${d.needs_support.map(x=>`<p>• ${esc(x)}</p>`).join('')||'<p class="m">No one right now</p>'}</div>
+ <div class="card"><h3>Strengths we noticed</h3>${d.strengths.map(x=>`<p><span class="pill g">${esc(x.rule)}</span> ${esc(x.student)}: ${esc(x.why)}</p>`).join('')||'<p class="m">Flags use clear rules and show why.</p>'}</div></div>
+ <div class="card"><h2>Doubts from students</h2>${d.doubts.map(x=>`<p><b>${esc(x.name||'Student')}</b> · ${esc(x.concept_id||'')}<br>${esc(x.text)}<br>${x.answer?`<span class="pill g">Answered: ${esc(x.answer)}</span>`:`<input id="a_${x.id}" placeholder="Your answer"><button class="btn s" onclick="tans('${x.id}')">Send answer</button>`}</p>`).join('')||'<p class="m">No doubts</p>'}</div>`},
+async partner(){ if(!S.partner) return `<div class="grid"><div class="card"><h2>Register your organisation</h2><p class="m">NGOs, employers, mentors and CSR sponsors. An admin verifies you before anything is shown to students.</p><label>NAME</label><input id="pn"><label>TYPE</label><select id="pk"><option value="ngo">NGO</option><option value="employer">Employer</option><option value="mentor">Mentor network</option><option value="sponsor">CSR sponsor</option></select><label>DISTRICT</label><input id="pd"><label>CONTACT EMAIL</label><input id="pc"><button class="btn" onclick="preg()">Register</button><div id="pr" class="m"></div></div>
+ <div class="card"><h2>Already approved?</h2><label>ORGANISATION ID</label><input id="po"><label>API KEY</label><input id="pky" type="password"><button class="btn s" onclick="plogin()">Sign in</button><p class="m">Demo: <code>org_gst</code> / <code>demo-key-org_gst</code></p></div></div>`;
+ const s=await api(`/v1/partners/${S.partner.id}/summary`,{headers:{'x-api-key':S.partner.key}});
+ return `<div class="card"><div class="row"><h2>${esc(S.partner.id)}</h2><span style="flex:1"></span><button class="btn s" onclick="S.partner=null;localStorage.removeItem('partner');render()">Sign out</button></div><p class="m">You see counts only. Student contact goes through teachers or guardian-consented requests.</p></div>
+ <div class="card"><h2>Post a listing</h2><div class="grid"><div><label>TITLE</label><input id="lt"><label>TYPE</label><select id="ly"><option>apprenticeship</option><option>internship</option><option>training</option><option>mentoring</option><option>exposure_visit</option><option>coaching</option><option>scholarship</option></select><label>DISTRICT</label><input id="ld"></div><div><label>MINIMUM AGE</label><input id="la" type="number" value="16"><label>EDUCATION</label><input id="le" value="Class 10"><label>STIPEND (₹/month)</label><input id="ls" type="number" value="0"></div><div><label>HOW TO APPLY</label><select id="lm"><option value="in-app">In the app</option><option value="teacher">Through the teacher</option><option value="link">Link</option></select><label>CAREER FAMILIES (comma, or *)</label><input id="lf" value="*"><label>DESCRIPTION</label><textarea id="lx" rows="2"></textarea></div></div><button class="btn" onclick="plist()">Submit for review</button><div id="lr" class="m"></div></div>
+ <div class="card"><h2>My listings</h2>${s.listings.map(l=>`<p><b>${esc(l.title)}</b> <span class="pill ${l.status==='approved'?'g':'a'}">${l.status}</span> <span class="pill p">${l.interested} interested</span><br><span class="m">${esc(l.type)} · age ${l.min_age}+ · ${esc(l.district||'')}</span></p>`).join('')||'<p class="m">No listings yet</p>'}</div>
+ <div class="card"><h2>Events (webhook payloads)</h2>${s.events.map(e=>`<p class="m"><code>${esc(e.kind)}</code> ${esc(e.payload)}</p>`).join('')||'<p class="m">No events yet</p>'}</div>`},
+async listings(){const l=await api('/v1/listings');return `<div class="card"><h2>Live listings</h2><p class="m">Approved partner listings. Students see them filtered by age. Open as <a href="/v1/listings.jsonld">schema.org JSON-LD</a> (JobPosting, EducationalOccupationalProgram).</p></div><div class="grid">${l.map(x=>`<div class="card"><h3>${esc(x.title)}</h3><p class="m">${esc(x.org_name||'')} · ${esc(x.district||'')}</p><p>${esc(x.description)}</p><span class="pill">${esc(x.type)}</span><span class="pill a">age ${x.min_age}+</span>${x.stipend?`<span class="pill g">₹${x.stipend}/mo</span>`:''}${x.demo?'<span class="pill">demo</span>':''}</div>`).join('')}</div>`},
+async sponsor(){const im=await api('/v1/metrics/impact');return `<div class="grid"><div class="card"><div class="tag">VERIFIED NEXT STEPS</div><div class="big">${im.verified_next_step_students}</div></div><div class="card"><div class="tag">ACTIVE STUDENTS</div><div class="big">${im.active_students}</div></div><div class="card"><div class="tag">LEARNING ATTEMPTS</div><div class="big">${im.attempts}</div></div></div>
+ <div class="card"><h2>What sponsors see</h2><p class="m">Counts only. Any group smaller than 10 shows as “&lt;10” so no child can be identified. No names, no rosters.</p></div>
+ <div class="card"><h2>How Vazhi pays for itself</h2><div class="grid"><div><h3>Sponsor seats</h3><p class="m">A CSR partner funds seats in teacher classes. The student pays nothing. The sponsor gets anonymous outcome totals.</p></div><div><h3>Teacher marketplace</h3><p class="m">Teachers set free, pay-per-module or monthly prices (capped for minors). The platform keeps 15% on paid classes only. Payouts after 7 days.</p></div><div><h3>Institutional licence</h3><p class="m">States, school networks and NGOs license hosting, support and verified data. The code stays open source.</p></div><div><h3>Employer-funded modules</h3><p class="m">Employers fund a module that leads to their apprenticeship pipeline. Students share a Door Card only with consent.</p></div></div></div>
+ <div class="card"><h2>Illustration</h2><p class="m">100 schools × 150 students = 15,000 students. At ₹120 per student per year, licences give about ₹18 lakh. Marketplace income is small early (5% buying one ₹79 module is about ₹8,900 for the platform). Institutional and sponsor money pays the bills. Replace with pilot data.</p></div>`},
+async admin(){ if(!S.admin) return `<div class="card" style="max-width:420px"><h2>Admin</h2><label>ADMIN KEY</label><input id="ak" type="password" placeholder="demo: vazhi-admin"><button class="btn" onclick="alogin()">Open queue</button></div>`;
+ const q=await api('/v1/admin/queue',{headers:{'x-admin-key':S.admin}});
+ const row=(k,id,t)=>`<p>${t} <button class="btn s" onclick="adec('${k}','${id}','approve')">Approve</button> <button class="btn r" onclick="adec('${k}','${id}','reject')">Reject</button></p>`;
+ return `<div class="card"><div class="row"><h2>Moderation queue</h2><span style="flex:1"></span><button class="btn s" onclick="S.admin='';localStorage.admin='';render()">Sign out</button></div></div>
+ <div class="grid"><div class="card"><h3>Partners</h3>${q.partners.map(p=>row('partners',p.id,`<b>${esc(p.name)}</b> <span class="m">${esc(p.kind)} · ${esc(p.district||'')}</span>`)).join('')||'<p class="m">Nothing waiting</p>'}</div>
+ <div class="card"><h3>Listings</h3>${q.listings.map(p=>row('listings',p.id,`<b>${esc(p.title)}</b> <span class="m">${esc(p.type)} · age ${p.min_age}+</span>`)).join('')||'<p class="m">Nothing waiting</p>'}</div>
+ <div class="card"><h3>Modules</h3>${q.modules.map(p=>row('modules',p.id,`<b>${esc(p.title)}</b>`)).join('')||'<p class="m">Nothing waiting</p>'}</div></div>`},
+async dev(){return `<div class="card"><h2>Open, standards-based APIs</h2><p class="m">OpenAPI 3 at <a href="/docs">/docs</a> (and <a href="/openapi.json">/openapi.json</a>). OAuth 2.0 client credentials for partners. schema.org listings. Open Badges 2.0 credentials. Anonymous aggregate export with small-group suppression.</p></div>
+ <div class="grid"><div class="card"><h3>Get a token</h3><pre>curl -X POST ${location.origin}/v1/oauth/token \\
+ -d grant_type=client_credentials \\
+ -d client_id=org_gst -d client_secret=demo-key-org_gst</pre></div>
+ <div class="card"><h3>Read listings for a 15 year old</h3><pre>curl "${location.origin}/v1/listings?age=15"</pre></div>
+ <div class="card"><h3>Ask with citations</h3><pre>curl -X POST ${location.origin}/v1/ai/ask \\
+ -H 'content-type: application/json' \\
+ -d '{"question":"Tell me about NTSE"}'</pre></div>
+ <div class="card"><h3>Verify a Door Card</h3><pre>${location.origin}/verify/&lt;token&gt;
+${location.origin}/v1/doorcard/&lt;token&gt;</pre></div></div>`}};
+async function ask(){const q=$('#q').value;if(!q)return;$('#ans').textContent='Checking the records…';const r=await api('/v1/ai/ask',J({question:q}));$('#ans').innerHTML=`<p style="color:var(--ink);font-size:16px">${esc(r.answer)}</p><span class="pill p">${esc(r.mode)}</span>${(r.citations||[]).map(c=>`<span class="pill">${esc(c.id)}</span>`).join('')}`}
+function tlogin(){S.teacher={code:$('#tc').value.trim().toUpperCase(),key:$('#tk').value};localStorage.teacher=JSON.stringify(S.teacher);render()}
+async function tans(id){const a=$('#a_'+id).value;if(!a)return;await api(`/v1/classes/${S.teacher.code}/doubts/${id}/answer`,{...J({answer:a}),headers:{'content-type':'application/json','x-teacher-key':S.teacher.key}});render()}
+async function preg(){const r=await api('/v1/partners/register',J({name:$('#pn').value,kind:$('#pk').value,district:$('#pd').value,contact:$('#pc').value}));$('#pr').innerHTML=`Registered as <b>${r.id}</b>. Keep this key safe (shown once): <code>${r.api_key}</code>. ${esc(r.message)}`}
+function plogin(){S.partner={id:$('#po').value.trim(),key:$('#pky').value};localStorage.partner=JSON.stringify(S.partner);render()}
+async function plist(){try{const f=$('#lf').value.split(',').map(x=>x.trim()).filter(Boolean);const r=await api('/v1/partners/listings',{...J({title:$('#lt').value,type:$('#ly').value,district:$('#ld').value,min_age:+$('#la').value,education:$('#le').value,stipend:+$('#ls').value,apply_method:$('#lm').value,families:f,description:$('#lx').value}),headers:{'content-type':'application/json','x-api-key':S.partner.key}});$('#lr').textContent='Submitted. Status: '+r.status+'. It appears in the app after admin approval.';}catch(e){$('#lr').textContent='Not submitted: '+e.message}}
+function alogin(){S.admin=$('#ak').value;localStorage.admin=S.admin;render()}
+async function adec(k,id,d){await api(`/v1/admin/${k}/${id}/${d}`,{method:'POST',headers:{'x-admin-key':S.admin}});render()}
+nav();render();
+</script></body></html>

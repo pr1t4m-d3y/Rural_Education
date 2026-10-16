@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Pressable, Text, View, StyleSheet } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { C, R, shadow } from '../theme';
-import { Btn, Card, Chip, Icon, IconBadge, Input, Notice, Screen, T } from '../ui';
+import { Btn, Card, Chip, Icon, IconBadge, Input, Notice, Screen, Speak, T } from '../ui';
 import { Profile, Role, hashPin, newId, useStore } from '../store';
 import { LANGS, speak, speakGreeting, stopSpeech } from '../voice';
 import { PackCard } from './PackCard';
@@ -16,7 +17,7 @@ const ROLES: { id: Role; label: string; icon: string }[] = [
 
 export function Welcome() {
   const { lang, voiceFirst, privateMode, profiles, set, addProfile, selectProfile, say, classes } = useStore();
-  const [step, setStep] = useState<'lang' | 'who' | 'new'>('lang');
+  const [step, setStep] = useState<'lang' | 'who' | 'new'>(profiles.length ? 'who' : 'lang');
   const [name, setName] = useState('');
   const [avatar, setAvatar] = useState(AVATARS[0]);
   const [cls, setCls] = useState(10);
@@ -58,11 +59,12 @@ export function Welcome() {
     <Screen
       footer={step === 'lang' ? <Btn label="Continue" icon="arrow-forward" onPress={() => { stopSpeech(); setStep(profiles.length ? 'who' : 'new'); }} /> : step === 'new' ? <Btn label={role === 'teacher' ? 'Create teacher profile' : 'Start learning'} icon="rocket" onPress={create} /> : undefined}
     >
-      <View style={{ alignItems: 'center', marginTop: 8, gap: 6 }}>
-        <View style={s.logo}><Icon name="trail-sign" size={40} color="#fff" /></View>
-        <Text style={[T.h1, { fontSize: 32 }]}>Vazhi</Text>
-        <Text style={[T.small, { textAlign: 'center' }]}>Learn. Discover your path. Find your opportunity.</Text>
-      </View>
+      <LinearGradient colors={[C.heroA, C.heroB]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 32, padding: 24, alignItems: 'center', gap: 8, overflow: 'hidden' }}>
+        <View style={s.logo}><Icon name="trail-sign" size={38} color={C.primaryDark} /></View>
+        <Text style={[T.display, { color: '#fff', fontSize: 40 }]}>Vazhi</Text>
+        <Text style={{ color: '#CFF5EC', fontSize: 15, fontWeight: '600', textAlign: 'center' }}>Learn. Discover your path.{'\n'}Find your door to a livelihood.</Text>
+        <View style={{ flexDirection: 'row', gap: 8, marginTop: 6 }}>{['Talk', 'Try', 'Learn', 'Apply', 'Earn'].map((w) => <View key={w} style={{ backgroundColor: 'rgba(255,255,255,0.18)', borderRadius: 14, paddingHorizontal: 10, paddingVertical: 4 }}><Text style={{ color: '#fff', fontSize: 12, fontWeight: '800' }}>{w}</Text></View>)}</View>
+      </LinearGradient>
 
       {step === 'lang' && (
         <>
@@ -100,7 +102,7 @@ export function Welcome() {
       {step === 'who' && (
         <>
           <Text style={T.h2}>Who is using the phone?</Text>
-          {profiles.map((p) => (
+          {profiles.filter((p) => !p.demo).map((p) => (
             <Card key={p.id} onPress={() => open(p)}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
                 <Text style={{ fontSize: 38 }}>{p.avatar}</Text>
@@ -119,7 +121,7 @@ export function Welcome() {
               )}
             </Card>
           ))}
-          {profiles.length >= 6 && <Notice icon="warning" tone="warn" text="This phone has 6 profiles. Please delete ones nobody uses." />}
+          {profiles.filter((p) => !p.demo).length >= 6 && <Notice icon="warning" tone="warn" text="This phone has 6 profiles. Please delete ones nobody uses." />}
           <Btn label="Add a new person" icon="add" variant="soft" onPress={() => setStep('new')} />
           <Btn label="Change language" variant="ghost" onPress={() => setStep('lang')} />
         </>
@@ -151,7 +153,7 @@ export function Welcome() {
           <Text style={T.small}>Secret PIN (optional, 4 digits)</Text>
           <Input value={pin} onChangeText={(t) => setPin(t.replace(/\D/g, ''))} placeholder="••••" keyboardType="number-pad" secureTextEntry maxLength={4} />
           <Text style={[T.small, { fontSize: 12 }]}>A PIN keeps siblings out. It cannot stop an adult who controls the phone.</Text>
-          {role !== 'teacher' && age < 18 && <Notice icon="shield-checkmark" text="Under 18: your data stays on this phone until your guardian or school gives consent. Nothing leaves without it." />}
+          {role !== 'teacher' && age < 18 && <Notice icon="shield-checkmark" text="Under 18: your data stays on this phone until your guardian or school gives consent. Nothing leaves without it."><Speak text="Hello. This app helps your child learn and find opportunities. Your child's information stays on this phone until you or the school give permission. We never show ads and never sell any information. You can ask us to delete everything at any time." id="guardian-notice" label="Play notice for my guardian" /></Notice>}
           {profiles.length > 0 && <Btn label="Back" variant="ghost" onPress={() => setStep('who')} />}
         </Card>
       )}
@@ -160,7 +162,7 @@ export function Welcome() {
 }
 
 const s = StyleSheet.create({
-  logo: { width: 76, height: 76, borderRadius: 26, backgroundColor: C.primary, alignItems: 'center', justifyContent: 'center', ...shadow },
+  logo: { width: 72, height: 72, borderRadius: 24, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', ...shadow },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   lang: { width: '48%', paddingVertical: 14, paddingHorizontal: 14, borderRadius: R.md, backgroundColor: C.bg, borderWidth: 1.5, borderColor: C.line },
   langOn: { backgroundColor: C.primary, borderColor: C.primary },

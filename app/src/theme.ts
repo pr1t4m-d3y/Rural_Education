@@ -1,28 +1,11 @@
 export const C = {
-  bg: '#FFF8EF',
-  surface: '#FFFFFF',
-  ink: '#1F2A37',
-  muted: '#6B7280',
-  line: '#EADFCF',
-  primary: '#0F766E',
-  primaryDark: '#0B514C',
-  primarySoft: '#D5F2EE',
-  accent: '#F59E0B',
-  accentSoft: '#FEF1CF',
-  good: '#16A34A',
-  goodSoft: '#DCF5E3',
-  bad: '#DC2626',
-  badSoft: '#FDE4E4',
-  info: '#2563EB',
-  infoSoft: '#DEE9FD',
-  plum: '#7C3AED',
-  plumSoft: '#EBE2FD',
+  bg: '#FBF6EE', surface: '#FFFFFF', ink: '#16212B', muted: '#68717D', line: '#EDE3D3',
+  primary: '#0E7C6B', primaryDark: '#085A4E', primarySoft: '#D3F2E9', heroA: '#0A5C51', heroB: '#17A08A',
+  accent: '#F5A524', accentSoft: '#FFEFCC', accentDark: '#8A5A06',
+  good: '#16A34A', goodSoft: '#DDF5E4', bad: '#E04848', badSoft: '#FDE6E4',
+  info: '#2F6FED', infoSoft: '#E1EBFF', plum: '#7C4DDB', plumSoft: '#EDE6FC', coral: '#F2685B', coralSoft: '#FFE5E1',
 };
-export const R = { sm: 12, md: 18, lg: 26, pill: 999 };
-export const shadow = {
-  shadowColor: '#7A5B2B',
-  shadowOpacity: 0.1,
-  shadowRadius: 10,
-  shadowOffset: { width: 0, height: 4 },
-  elevation: 3,
-};
+export const R = { sm: 12, md: 20, lg: 28, pill: 999 };
+export const shadow = { shadowColor: '#5C4A2A', shadowOpacity: 0.12, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 4 };
+export const shadowSm = { shadowColor: '#5C4A2A', shadowOpacity: 0.08, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 2 };
+export const FONT = { 400: 'PlusJakartaSans_400Regular', 500: 'PlusJakartaSans_500Medium', 600: 'PlusJakartaSans_600SemiBold', 700: 'PlusJakartaSans_700Bold', 800: 'PlusJakartaSans_800ExtraBold' } as const;

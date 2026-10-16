@@ -2,14 +2,16 @@ import React, { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import * as Network from 'expo-network';
 import { C } from '../theme';
-import { Bar, Btn, Card, Chip, Empty, Icon, IconBadge, Input, Notice, Pill, Screen, Section, Speak, T } from '../ui';
+import { Bar, Btn, Card, Chip, Confetti, Empty, Icon, IconBadge, Input, Notice, Pill, Screen, Section, Speak, T, tap } from '../ui';
+import { hubFetch, hubPost } from '../hub';
 import { conceptMastery, isMinor, newId, classCode, useData, useProfile, useStore } from '../store';
 import { concepts, conceptById } from '../data';
 import { Module, QuizQ, minutes, sizeMb } from '../community';
 import { hasBadContent } from '../engine';
 import { speak, stopSpeech } from '../voice';
+import { Ring } from '../ui';
 
-const price = (m: Module) => (m.sponsored ? 'Sponsored · free for you' : m.price ? `₹${m.price}` : 'Free');
+const price = (m: Module) => (m.sponsored ? 'Sponsored · free for you' : m.priceType === 'subscription' ? `₹${m.price}/month` : m.price ? `₹${m.price}` : 'Free');
 
 export function ModuleCard({ m, onPress }: { m: Module; onPress: () => void }) {
   const done = useData().enrol[m.id];
@@ -52,6 +54,7 @@ export function Classes() {
     const k = classes.find((x) => x.code === code.trim().toUpperCase());
     if (!k) return say('No class found with that code. Check with your teacher.');
     mut('classes', (v) => { const t = v.find((x) => x.id === k.id)!; if (!t.members.includes(p.id)) t.members.push(p.id); });
+    useStore.getState().enqueue('CLASS_JOIN', { code: k.code });
     setCode('');
     say(isMinor(p) && p.consent !== 'verified' ? `Joined ${k.name}. Your teacher still needs your guardian's form before sharing your progress.` : `Joined ${k.name}.`);
   };
@@ -122,8 +125,17 @@ export function Classes() {
           ))}
           <Btn label="Create a class" icon="add" variant="soft" onPress={() => push('newclass')} />
           <Section title="My modules" />
-          {modules.filter((m) => m.ownerId === p.id).map((m) => <ModuleCard key={m.id} m={m} onPress={() => push('module', { id: m.id })} />)}
+          {modules.filter((m) => m.ownerId === p.id).map((m) => (
+            <View key={m.id} style={{ gap: 8 }}>
+              <ModuleCard m={m} onPress={() => push('module', { id: m.id })} />
+              <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+                <Pill label={m.status === 'school' ? 'Visible to my students' : m.status} bg={C.bg} color={C.muted} />
+                <Btn style={{ minHeight: 40, paddingHorizontal: 14 }} variant="soft" icon="cloud-upload" label="Submit for public review" onPress={() => { useStore.getState().enqueue('MODULE_PUBLISH', { ...m, owner_id: p.id }); say('Queued. Sent for admin review when you sync.'); }} />
+              </View>
+            </View>
+          ))}
           <Btn label="Build a module" icon="create" onPress={() => push('builder')} />
+          <Earnings tid={p.id} />
           {Object.keys(demand).length > 0 && (
             <Card style={{ gap: 6 }}>
               <Text style={T.h3}>Students are asking for classes on</Text>
@@ -136,6 +148,26 @@ export function Classes() {
   );
 }
 
+function Earnings({ tid }: { tid: string }) {
+  const [e, setE] = useState<any>(null);
+  React.useEffect(() => { hubFetch(`/v1/teachers/${tid}/earnings`, {}, 5000).then(setE).catch(() => setE(false)); }, []);
+  return (
+    <Card style={{ gap: 10 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}><IconBadge name="wallet" bg={C.goodSoft} color={C.good} /><View style={{ flex: 1 }}><Text style={T.h3}>Earnings</Text><Text style={T.small}>You keep 85%. The platform fee is 15% on paid classes only.</Text></View><Pill label="TEST MODE" bg={C.coralSoft} color={C.coral} /></View>
+      {e === null && <Text style={T.small}>Loading…</Text>}
+      {e === false && <Text style={T.small}>Connect to the Vazhi Hub to see earnings and payouts.</Text>}
+      {e && (
+        <>
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            {[['Enrolments', e.enrolments], ['You earned', `₹${e.net}`], ['Payout after 7 days', `₹${e.available}`]].map(([l, v]) => <View key={l as string} style={{ flex: 1, backgroundColor: C.bg, borderRadius: 14, padding: 10 }}><Text style={T.h2}>{v as any}</Text><Text style={[T.small, { fontSize: 12 }]}>{l as string}</Text></View>)}
+          </View>
+          <Text style={T.small}>On hold for 7 days: ₹{e.pending_hold}. Payouts go to your UPI after the hold. Real money is not used in this prototype.</Text>
+        </>
+      )}
+    </Card>
+  );
+}
+
 export function NewClass() {
   const p = useProfile()!;
   const { back, mut, say } = useStore();
@@ -143,7 +175,7 @@ export function NewClass() {
   return (
     <Screen title="Create a class" onBack={back} hero footer={<Btn label="Create" icon="checkmark" onPress={() => {
       if (!name.trim()) return say('Give the class a name.');
-      mut('classes', (v) => { v.push({ id: newId('c'), code: classCode(), name: name.trim(), teacherId: p.id, members: [], attested: {} }); });
+      mut('classes', (v) => { const k = { id: newId('c'), code: classCode(), name: name.trim(), teacherId: p.id, teacherKey: Math.random().toString(36).slice(2, 10), members: [] as string[], attested: {} }; v.push(k); useStore.getState().enqueue('CLASS_CREATE', { code: k.code, name: k.name, teacher_key: k.teacherKey, teacher_name: p.name }); });
       back();
     }} />}>
       <Card style={{ gap: 10 }}>
@@ -162,10 +194,13 @@ export function ModuleDetail({ params }: { params?: any }) {
   const { back, patch, say, voiceFirst } = useStore();
   const en = data.enrol[m.id];
   const [pay, setPay] = useState(false);
+  const [boom, setBoom] = useState(0);
+  const { enqueue } = useStore();
   const [lessonIx, setLessonIx] = useState<number | null>(null);
   const [quiz, setQuiz] = useState<number[] | null>(null);
   const [sel, setSel] = useState<number[]>(m.lessons.map((_, i) => i));
   const needsPay = m.price > 0 && !m.sponsored;
+  const isSub = m.priceType === 'subscription';
   const first = m.lessons[0].text.split(' ').slice(0, 55).join(' ') + '…'; // ~30 second sample
 
   const enrol = (source: 'free' | 'paid' | 'sponsor') => patch((d) => { if (!d.enrol[m.id]) d.enrol[m.id] = { downloaded: [], done: [], source }; d.outbox.push({ id: `enrol-${m.id}`, type: 'ENROL', payload: { module_id: m.id, source }, at: Date.now() }); }); // module id is the idempotency key
@@ -214,6 +249,7 @@ export function ModuleDetail({ params }: { params?: any }) {
 
   return (
     <Screen title={m.title} onBack={() => { stopSpeech(); back(); }} hero>
+      <Confetti fire={boom} />
       <Card style={{ gap: 8 }}>
         <Text style={T.h3}>{m.owner}{m.verified ? ' ✓' : ''}</Text>
         <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
@@ -221,6 +257,8 @@ export function ModuleDetail({ params }: { params?: any }) {
           <Pill label={m.gain !== null && m.learners >= 10 ? `+${m.gain} pts avg mastery gain (${m.learners} learners)` : 'New class: outcome shown after 10 learners'} bg={C.bg} color={C.muted} />
         </View>
         {m.concepts.map((c) => <Text key={c} style={T.small}>Topic: {conceptById(c)?.name_en}</Text>)}
+        {m.sponsored && <Notice icon="heart" tone="good" text={`Seat sponsored by ${m.sponsorName ?? 'a partner'}. You pay nothing. The sponsor sees only anonymous totals.`} />}
+        {isSub && <Text style={T.small}>A subscription gives you this teacher's monthly doubt class. Cancel any month.</Text>}
       </Card>
       {!en && (
         <Card style={{ gap: 10 }}>
@@ -230,11 +268,16 @@ export function ModuleDetail({ params }: { params?: any }) {
         </Card>
       )}
       {!en && !needsPay && <Btn label="Enrol (free)" icon="add-circle" onPress={() => enrol(m.sponsored ? 'sponsor' : 'free')} />}
-      {!en && needsPay && !pay && <Btn label={`Enrol for ₹${m.price}`} icon="card" onPress={() => setPay(true)} />}
+      {!en && needsPay && !pay && <Btn label={isSub ? `Subscribe ₹${m.price}/month` : `Enrol for ₹${m.price}`} icon="card" onPress={() => setPay(true)} />}
       {!en && needsPay && pay && (
         <Notice icon="shield-checkmark" tone="warn" text={isMinor(p) ? `You are under 18, so your guardian must approve the payment of ₹${m.price}.` : `Approve the payment of ₹${m.price}.`}>
           <Pill label="TEST MODE · no real money" bg="#fff" color={C.bad} />
-          <Btn label="Guardian approves (test)" onPress={() => { say('Payment received, activating.'); enrol('paid'); setPay(false); }} />
+          <Btn label="Guardian approves (test)" onPress={async () => {
+            const key = `pay-${p.id}-${m.id}${isSub ? '-' + new Date().toISOString().slice(0, 7) : ''}`; // idempotency key: a replay never double-charges
+            const body = { idempotency_key: key, module_id: m.id, teacher_id: m.ownerId, amount: m.price, kind: isSub ? 'subscription' : 'module', is_minor: isMinor(p), guardian_approved: true };
+            say('Payment received, activating.'); enrol('paid'); setPay(false); setBoom(Date.now()); tap('good');
+            try { await hubPost('/v1/payments/intents', { ...body, student_id: p.id }, 6000); } catch { enqueue('PAYMENT', body); }
+          }} />
           <Btn variant="ghost" label="Cancel" onPress={() => setPay(false)} />
         </Notice>
       )}
@@ -266,6 +309,8 @@ export function Builder() {
   const [lessons, setLessons] = useState([{ title: '', text: '' }]);
   const [quiz, setQuiz] = useState<{ q: string; o: string[]; c: number }[]>([]);
   const [attest, setAttest] = useState(false);
+  const [ptype, setPtype] = useState<'free' | 'module' | 'subscription'>('free');
+  const [amt, setAmt] = useState(49);
   const save = () => {
     const all = [title, ...lessons.flatMap((l) => [l.title, l.text]), ...quiz.flatMap((x) => [x.q, ...x.o])].join(' ');
     if (!title.trim() || !lessons[0].text.trim()) return say('Add a title and at least one lesson.');
@@ -273,7 +318,7 @@ export function Builder() {
     if (hasBadContent(all)) return say('Remove phone numbers, links and rude words before saving.');
     if (!attest) return say('Please confirm the content is original or licensed.');
     const quizOk: QuizQ[] = quiz.filter((x) => x.q.trim() && x.o.filter(Boolean).length >= 2).map((x) => ({ q: x.q.trim(), options: x.o.filter(Boolean), correct: Math.min(x.c, x.o.filter(Boolean).length - 1) }));
-    mut('modules', (v) => { v.push({ id: newId('mod'), title: title.trim(), owner: `${p.name}${p.role === 'teacher' ? ', Teacher' : ', Peer tutor'}`, ownerId: p.id, verified: false, concepts: tags, language: 'en', price: 0, lessons: lessons.filter((l) => l.text.trim()).map((l, i) => ({ title: l.title.trim() || `Lesson ${i + 1}`, text: l.text.trim() })), quiz: quizOk, status: 'school', source: 'user', learners: 0, gain: null }); });
+    mut('modules', (v) => { v.push({ id: newId('mod'), title: title.trim(), owner: `${p.name}${p.role === 'teacher' ? ', Teacher' : ', Peer tutor'}`, ownerId: p.id, verified: false, concepts: tags, language: 'en', price: ptype === 'free' ? 0 : amt, priceType: ptype, lessons: lessons.filter((l) => l.text.trim()).map((l, i) => ({ title: l.title.trim() || `Lesson ${i + 1}`, text: l.text.trim() })), quiz: quizOk, status: 'school', source: 'user', learners: 0, gain: null }); });
     say('Saved. It is visible to your own students. Public listing needs review when you are online.');
     back();
   };
@@ -301,6 +346,19 @@ export function Builder() {
         </Card>
       ))}
       {quiz.length < 5 && <Btn variant="soft" icon="help-circle" label="Add a quiz question" onPress={() => setQuiz([...quiz, { q: '', o: ['', '', ''], c: 0 }])} />}
+      <Card style={{ gap: 10 }}>
+        <Text style={T.h3}>How will students get it?</Text>
+        <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
+          {([['free', 'Free'], ['module', 'Pay per module'], ['subscription', 'Monthly subscription']] as const).map(([k, l]) => <Chip key={k} label={l} on={ptype === k} onPress={() => setPtype(k)} />)}
+        </View>
+        {ptype !== 'free' && (
+          <>
+            <Text style={T.small}>{ptype === 'module' ? 'Price per student' : 'Price per month'} (capped at ₹199 for students under 18)</Text>
+            <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>{(ptype === 'module' ? [29, 49, 79, 99, 149, 199] : [29, 49, 99]).map((v) => <Chip key={v} label={`₹${v}`} on={amt === v} onPress={() => setAmt(v)} />)}</View>
+            <Text style={T.small}>You keep ₹{Math.round(amt * 0.85)} of every ₹{amt}. A guardian approves each payment. Payouts come after 7 days.</Text>
+          </>
+        )}
+      </Card>
       <Chip label="This content is original or licensed" icon={attest ? 'checkbox' : 'square-outline'} on={attest} onPress={() => setAttest(!attest)} />
       <Text style={T.small}>Audio recording and AI drafting are not in this build. Type or paste your lesson text.</Text>
     </Screen>

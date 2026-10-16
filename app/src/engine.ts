@@ -93,6 +93,7 @@ export function evaluateEligibility(rules: Record<string, any>, a: Attrs): { res
   if (rules.categories?.length) chk(rules.categories, a.category, 'category', (v, r) => r.includes(v), `For ${rules.categories.join('/')} students`);
   chk(rules.min_marks_pct, a.marks, 'marks', (v, r) => v >= r, `At least ${rules.min_marks_pct}% marks`);
   chk(rules.min_age, a.age, 'age', (v, r) => v >= r, `Age ${rules.min_age} or above`);
+  chk(rules.max_age, a.age, 'age', (v, r) => v <= r, `Age ${rules.max_age} or below`);
   if (rules.gender_required && rules.gender_required !== 'any') chk(rules.gender_required, a.gender, 'gender', (v, r) => v === r, 'Gender requirement');
   const uniq = Array.from(new Set(missing));
   if (failed.length) return { result: 'NOT_ELIGIBLE', missing: [], failed };

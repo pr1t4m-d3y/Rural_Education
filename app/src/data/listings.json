@@ -1,0 +1,189 @@
+[
+ {
+  "id": "lst_01",
+  "org_id": "org_bwe",
+  "title": "Electrical helper apprentice",
+  "type": "apprenticeship",
+  "district": "Madurai",
+  "min_age": 18,
+  "max_age": null,
+  "education": "ITI Electrician or Class 10",
+  "stipend": 8000,
+  "deadline": null,
+  "apply_method": "in-app",
+  "description": "Work with senior electricians on house and shop wiring. Paid monthly.",
+  "families": [
+   "electrician_technician",
+   "ev_technician"
+  ],
+  "status": "approved",
+  "demo": true,
+  "source": "Demo listing"
+ },
+ {
+  "id": "lst_02",
+  "org_id": "org_bwe",
+  "title": "Solar installer trainee",
+  "type": "apprenticeship",
+  "district": "Madurai",
+  "min_age": 18,
+  "max_age": null,
+  "education": "Class 10",
+  "stipend": 7000,
+  "deadline": null,
+  "apply_method": "in-app",
+  "description": "Learn rooftop solar installation on real sites. Safety gear provided.",
+  "families": [
+   "solar_technician"
+  ],
+  "status": "approved",
+  "demo": true,
+  "source": "Demo listing"
+ },
+ {
+  "id": "lst_03",
+  "org_id": "org_sds",
+  "title": "Village digital entrepreneur training",
+  "type": "training",
+  "district": "Salem",
+  "min_age": 18,
+  "max_age": null,
+  "education": "Class 10",
+  "stipend": 0,
+  "deadline": null,
+  "apply_method": "link",
+  "description": "Free 3 week course to run a service counter. Includes banking and certificate services.",
+  "families": [
+   "bank_mitra",
+   "data_support"
+  ],
+  "status": "approved",
+  "demo": true,
+  "source": "Demo listing"
+ },
+ {
+  "id": "lst_04",
+  "org_id": "org_gst",
+  "title": "Tailoring micro-enterprise bootcamp",
+  "type": "training",
+  "district": "Madurai",
+  "min_age": 15,
+  "max_age": null,
+  "education": "Class 8",
+  "stipend": 0,
+  "deadline": null,
+  "apply_method": "teacher",
+  "description": "2 weeks of cutting, stitching and pricing. Bring a friend from your class.",
+  "families": [
+   "tailoring_design",
+   "artisan"
+  ],
+  "status": "approved",
+  "demo": true,
+  "source": "Demo listing"
+ },
+ {
+  "id": "lst_05",
+  "org_id": "org_gst",
+  "title": "Farm technology exposure visit",
+  "type": "exposure_visit",
+  "district": "Madurai",
+  "min_age": 13,
+  "max_age": null,
+  "education": "Class 9 and above",
+  "stipend": 0,
+  "deadline": null,
+  "apply_method": "teacher",
+  "description": "One-day visit to a farm using drip irrigation and drones. Students go with their teacher.",
+  "families": [
+   "agri_tech",
+   "drone_pilot",
+   "dairy_entrepreneur"
+  ],
+  "status": "approved",
+  "demo": true,
+  "source": "Demo listing"
+ },
+ {
+  "id": "lst_06",
+  "org_id": "org_gst",
+  "title": "Career mentoring circle (group)",
+  "type": "mentoring",
+  "district": "Online",
+  "min_age": 13,
+  "max_age": null,
+  "education": "Class 9 and above",
+  "stipend": 0,
+  "deadline": null,
+  "apply_method": "teacher",
+  "description": "Monthly group Q&A with working professionals. Your teacher is always present.",
+  "families": [
+   "*"
+  ],
+  "status": "approved",
+  "demo": true,
+  "source": "Demo listing"
+ },
+ {
+  "id": "lst_07",
+  "org_id": "org_thf",
+  "title": "NMMS scholarship exam coaching",
+  "type": "coaching",
+  "district": "Chennai",
+  "min_age": 12,
+  "max_age": null,
+  "education": "Class 8",
+  "stipend": 0,
+  "deadline": null,
+  "apply_method": "teacher",
+  "description": "Free weekend coaching for NMMS, sponsored by a CSR partner.",
+  "families": [
+   "*"
+  ],
+  "status": "approved",
+  "demo": true,
+  "source": "Demo listing"
+ },
+ {
+  "id": "lst_08",
+  "org_id": "org_sds",
+  "title": "Data entry internship",
+  "type": "internship",
+  "district": "Salem",
+  "min_age": 18,
+  "max_age": null,
+  "education": "Class 12",
+  "stipend": 6000,
+  "deadline": null,
+  "apply_method": "link",
+  "description": "3-month paid internship in a service centre office.",
+  "families": [
+   "data_support",
+   "accounts_assistant"
+  ],
+  "status": "approved",
+  "demo": true,
+  "source": "Demo listing"
+ },
+ {
+  "id": "lst_09",
+  "org_id": "org_gst",
+  "title": "Dairy training week",
+  "type": "training",
+  "district": "Madurai",
+  "min_age": 16,
+  "max_age": null,
+  "education": "Class 8",
+  "stipend": 0,
+  "deadline": null,
+  "apply_method": "teacher",
+  "description": "A week of hands-on dairy and animal care, with a local farm.",
+  "families": [
+   "dairy_entrepreneur",
+   "agri_tech"
+  ],
+  "status": "approved",
+  "demo": true,
+  "source": "Demo listing"
+ }
+]

@@ -15,6 +15,21 @@ Status: build-ready draft v2. Owner: team. Baseline device: 3 GB RAM, Android 12
 
 ---
 
+## Build status: v3 (as built, read this first)
+
+This PRD is the design. The code in this repository implements most of it, with these deliberate differences:
+
+1. **Runnable hub.** `server/` (FastAPI + SQLite) is the reference backend. `api/` is the earlier Postgres draft, kept for reference only.
+2. **Speech and AI are open and local.** Speech-to-text uses Whisper (faster-whisper) behind the voice-proxy interface from F6. Grounded AI uses retrieval first and an open-weight model second (Qwen2.5-3B via MLX, or any OpenAI-compatible endpoint). Bhashini and Sarvam can sit behind the same interfaces. If no model is available, answers fall back to the record text, with sources.
+3. **English UI, spoken in 8 languages.** Screens stay English. Audio is translated once, cached on the phone as a "voice pack", and spoken by the device. Pre-generated Opus audio per language (F5 layer 1) is not built.
+4. **Content volume.** 30 careers, 31 routes, 30 schemes, 14 exams, 16 maths questions (target was about 40). All scheme and career records are **drafts that need human verification**; the app says so. Partners, mentors and the sample class are demo data.
+5. **Local-first facilitator mode.** Class code, consent attestation, heatmap, recommendations and group sessions run on the phone and sync to the hub, so the same data shows in the web dashboard.
+6. **Not built:** voice-note doubts, audio recording and AI drafting in the module builder, push notifications, real payments, token or OTP consent routes, AISHE, 200% font verification, benchmarks on a 3 GB phone.
+
+See `feature.md` for the feature-by-feature status and `flow.md` for the data flows.
+
+---
+
 ## 0. How to read this document
 
 1. Section 1 to 5: what we are building and why it wins.

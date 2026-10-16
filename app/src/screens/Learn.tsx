@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Linking, Text, View } from 'react-native';
 import { C } from '../theme';
-import { Bar, Btn, Card, Chip, Empty, Icon, IconBadge, Input, Notice, Pill, Screen, Speak, T } from '../ui';
+import { Bar, Btn, Card, Chip, Confetti, Empty, Icon, IconBadge, Input, Notice, Pill, Ring, Screen, Speak, T, tap } from '../ui';
 import { conceptMastery, isMinor, newId, useData, useProfile, useStore } from '../store';
 import { concepts, conceptById, lessonFor, questionsFor } from '../data';
 import { HELPLINES, detectDistress, hasBadContent, redactPII } from '../engine';
 import { speak, stopSpeech } from '../voice';
-import { BACKEND, syncBlocked } from '../sync';
+import { syncBlocked } from '../sync';
+import { hubPost } from '../hub';
 
 export function Learn() {
   const data = useData();
@@ -56,6 +57,7 @@ export function Lesson({ params }: { params?: any }) {
   const [qi, setQi] = useState(-1); // -1 = reading the lesson
   const [picked, setPicked] = useState<string | null>(null);
   const [stuck, setStuck] = useState(false);
+  const [boom, setBoom] = useState(0);
   const t0 = useRef(Date.now());
   const m = conceptMastery(data.attempts, concept.id);
   const q = qi >= 0 && qi < qs.length ? qs[qi] : null;
@@ -63,10 +65,11 @@ export function Lesson({ params }: { params?: any }) {
   const wrongTries = data.attempts.filter((a) => a.conceptId === concept.id && !a.correct).length;
 
   useEffect(() => { if (voiceFirst && lesson) speak(lesson.text_content, 'lesson'); return () => stopSpeech(); }, []);
+  useEffect(() => { if (m.mastered) { setBoom(Date.now()); tap('good'); } }, [m.mastered]);
 
   const answer = (o: any) => {
     if (picked) return;
-    setPicked(o.id);
+    setPicked(o.id); tap(o.is_correct ? 'good' : 'bad');
     const ms = Date.now() - t0.current;
     recordAttempt({ questionId: q.id, conceptId: concept.id, optionId: o.id, tag: o.misconception_id, correct: !!o.is_correct, hint: false, ms, at: Date.now() });
     // Guessing check (PRD F13): 3 quick answers in a row -> calm nudge, replay question, no penalty.
@@ -79,9 +82,9 @@ export function Lesson({ params }: { params?: any }) {
   if (qi >= qs.length && qs.length) {
     return (
       <Screen title="Practice done" onBack={back} hero>
+        <Confetti fire={m.mastered ? boom || 1 : 0} />
         <Card style={{ alignItems: 'center', gap: 10 }}>
-          <Text style={{ fontSize: 56 }}>{m.mastered ? '🏆' : '💪'}</Text>
-          <Text style={T.h1}>{m.score}%</Text>
+          <Ring value={m.score} size={120} stroke={12} color={m.mastered ? C.good : C.accent} />
           <Text style={[T.body, { textAlign: 'center' }]}>{m.mastered ? 'You mastered this concept!' : 'Good effort. Two correct answers in a row without help earns mastery.'}</Text>
         </Card>
         <Btn label="Practice again" icon="refresh" onPress={() => { setQi(0); setPicked(null); t0.current = Date.now(); }} />
@@ -170,12 +173,8 @@ export function StuckHelp({ conceptId, lastExample }: { conceptId: string; lastE
     setBusy(true);
     const fallback = { text: 'I cannot verify this right now. Please check the official lesson page.', src: 'https://diksha.gov.in' };
     try {
-      const ctl = new AbortController();
-      const t = setTimeout(() => ctl.abort(), 8000);
-      const r = await fetch(`${BACKEND}/v1/ai/ask`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: redactPII(ask), retrieved_records: [{ id: lessonFor(conceptId)?.id, text: lessonFor(conceptId)?.text_content }], language_code: 'en' }), signal: ctl.signal });
-      clearTimeout(t);
-      const j = await r.json();
-      setAi(r.ok && j.answer ? { text: j.answer } : fallback);
+      const r = await hubPost<any>('/v1/ai/ask', { question: redactPII(ask), record_ids: [lessonFor(conceptId)?.id], language_code: 'en' }, 15000);
+      setAi(r.mode === 'refused' ? fallback : { text: r.answer });
     } catch { setAi(fallback); }
     setBusy(false);
   };

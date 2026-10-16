@@ -1,0 +1,1317 @@
+[
+ {
+  "id": "career_001",
+  "family": "agri_tech",
+  "name": {
+   "en": "Agricultural Technology Worker",
+   "ta": "வேளாண் தொழில்நுட்ப வேலையாளர்"
+  },
+  "is_vocational": true,
+  "is_stem": false,
+  "has_stipend": true,
+  "time_to_income": 1,
+  "cost_range": "low",
+  "tags": [
+   "farming",
+   "nature",
+   "outdoors",
+   "practical",
+   "agri"
+  ],
+  "skills_needed": [
+   "observation",
+   "basic_math",
+   "physical_stamina"
+  ],
+  "earn_while_learning": true,
+  "earn_block": {
+   "years_to_first_income": 1,
+   "stipend_available": true,
+   "stipend_schemes": [
+    "NAPS"
+   ],
+   "self_employment": true,
+   "cost_of_training": "₹0–₹5,000 (most schemes free)",
+   "income_range": "₹8,000–₹20,000/month (estimate)",
+   "cost_inr": 3000,
+   "income_low": 8000,
+   "income_high": 20000,
+   "train_years": 1
+  },
+  "guardian_audio_ref": "audio/en/guardian/agri_tech.opus",
+  "source": "Typical ranges for planning. Not yet verified by our team.",
+  "last_verified": null,
+  "is_stretch": false,
+  "work": "Grow and care for crops, use drip pipes, soil tests and simple farm machines, sell produce to buyers.",
+  "note": "Needs early mornings, outdoor work and patience for weather.",
+  "alt": "career_005",
+  "verified": false
+ },
+ {
+  "id": "career_002",
+  "family": "tailoring_design",
+  "name": {
+   "en": "Tailor & Fashion Designer",
+   "ta": "தையல்காரர் & ஃபேஷன் டிசைனர்"
+  },
+  "is_vocational": true,
+  "is_stem": false,
+  "has_stipend": false,
+  "time_to_income": 1,
+  "cost_range": "low",
+  "tags": [
+   "design",
+   "creativity",
+   "sewing",
+   "fashion",
+   "art"
+  ],
+  "skills_needed": [
+   "creativity",
+   "precision",
+   "measurements"
+  ],
+  "earn_while_learning": true,
+  "earn_block": {
+   "years_to_first_income": 1,
+   "stipend_available": false,
+   "self_employment": true,
+   "cost_of_training": "₹2,000–₹10,000",
+   "income_range": "₹6,000–₹25,000/month",
+   "cost_inr": 6000,
+   "income_low": 6000,
+   "income_high": 25000,
+   "train_years": 0.5
+  },
+  "guardian_audio_ref": "audio/en/guardian/tailor.opus",
+  "source": "Typical ranges for planning. Not yet verified by our team.",
+  "last_verified": null,
+  "is_stretch": false,
+  "work": "Measure, cut and stitch clothes, design patterns, serve customers at a shop or from home.",
+  "note": "Needs steady hands, neat work and good measuring.",
+  "alt": "career_009",
+  "verified": false
+ },
+ {
+  "id": "career_003",
+  "family": "electrician_technician",
+  "name": {
+   "en": "Electrician & Maintenance Technician",
+   "ta": "மின்சாரவாளர் & பராமரிப்பு தொழில்நுட்ப வல்லுனர்"
+  },
+  "is_vocational": true,
+  "is_stem": true,
+  "has_stipend": true,
+  "time_to_income": 2,
+  "cost_range": "low",
+  "tags": [
+   "fixing",
+   "electricity",
+   "technical",
+   "tools",
+   "machines"
+  ],
+  "skills_needed": [
+   "logical_thinking",
+   "safety_awareness",
+   "hand_skills"
+  ],
+  "earn_while_learning": true,
+  "earn_block": {
+   "years_to_first_income": 2,
+   "stipend_available": true,
+   "stipend_schemes": [
+    "NAPS",
+    "ITI"
+   ],
+   "self_employment": true,
+   "cost_of_training": "₹0 (ITI govt. free)",
+   "income_range": "₹12,000–₹35,000/month",
+   "cost_inr": 2000,
+   "income_low": 12000,
+   "income_high": 35000,
+   "train_years": 2
+  },
+  "guardian_audio_ref": "audio/en/guardian/electrician.opus",
+  "source": "Typical ranges for planning. Not yet verified by our team.",
+  "last_verified": null,
+  "is_stretch": false,
+  "work": "Wire buildings, fix switches and motors, find faults with testers and keep machines running.",
+  "note": "Needs care with safety and some maths.",
+  "alt": "career_007",
+  "verified": false
+ },
+ {
+  "id": "career_004",
+  "family": "healthcare_support",
+  "name": {
+   "en": "Healthcare Support Worker (ANM / Nursing Aide)",
+   "ta": "சுகாதார ஆதரவு ஊழியர்"
+  },
+  "is_vocational": true,
+  "is_stem": true,
+  "has_stipend": false,
+  "time_to_income": 2,
+  "cost_range": "medium",
+  "tags": [
+   "helping_people",
+   "health",
+   "care",
+   "science",
+   "community"
+  ],
+  "skills_needed": [
+   "empathy",
+   "attention_to_detail",
+   "communication"
+  ],
+  "earn_while_learning": false,
+  "earn_block": {
+   "years_to_first_income": 2,
+   "stipend_available": false,
+   "self_employment": false,
+   "cost_of_training": "₹10,000–₹30,000 (scholarship available)",
+   "income_range": "₹15,000–₹30,000/month (govt. health worker)",
+   "cost_inr": 20000,
+   "income_low": 15000,
+   "income_high": 30000,
+   "train_years": 2
+  },
+  "guardian_audio_ref": "audio/en/guardian/healthcare.opus",
+  "source": "Typical ranges for planning. Not yet verified by our team.",
+  "last_verified": null,
+  "is_stretch": false,
+  "work": "Help nurses and doctors, check temperature and pulse, care for patients and mothers in a clinic or village health centre.",
+  "note": "Needs patience, cleanliness and long standing hours.",
+  "alt": "career_006",
+  "verified": false
+ },
+ {
+  "id": "career_005",
+  "family": "retail_business",
+  "name": {
+   "en": "Small Business Owner / Retail Entrepreneur",
+   "ta": "சிறு வணிக உரிமையாளர்"
+  },
+  "is_vocational": true,
+  "is_stem": false,
+  "has_stipend": false,
+  "time_to_income": 1,
+  "cost_range": "low",
+  "tags": [
+   "numbers",
+   "talking",
+   "business",
+   "money",
+   "entrepreneurship"
+  ],
+  "skills_needed": [
+   "numeracy",
+   "communication",
+   "negotiation"
+  ],
+  "earn_while_learning": true,
+  "earn_block": {
+   "years_to_first_income": 1,
+   "self_employment": true,
+   "cost_of_training": "₹0–₹5,000",
+   "income_range": "₹8,000–₹50,000/month (variable)",
+   "cost_inr": 3000,
+   "income_low": 8000,
+   "income_high": 50000,
+   "train_years": 0.5
+  },
+  "guardian_audio_ref": "audio/en/guardian/retail.opus",
+  "source": "Typical ranges for planning. Not yet verified by our team.",
+  "last_verified": null,
+  "is_stretch": false,
+  "work": "Run a shop or small business: buy, sell, keep accounts and know your customers.",
+  "note": "Needs good maths with money and the courage to take small risks.",
+  "alt": "career_002",
+  "verified": false
+ },
+ {
+  "id": "career_006",
+  "family": "teaching_communication",
+  "name": {
+   "en": "Teacher / Education Professional",
+   "ta": "ஆசிரியர் / கல்வி நிபுணர்"
+  },
+  "is_vocational": false,
+  "is_stem": false,
+  "has_stipend": false,
+  "time_to_income": 4,
+  "cost_range": "medium",
+  "tags": [
+   "talking",
+   "teaching",
+   "helping_people",
+   "community",
+   "language"
+  ],
+  "skills_needed": [
+   "communication",
+   "patience",
+   "subject_knowledge"
+  ],
+  "earn_while_learning": true,
+  "earn_block": {
+   "years_to_first_income": 4,
+   "self_employment": true,
+   "cost_of_training": "₹20,000–₹60,000 (D.Ed / B.Ed with scholarships)",
+   "income_range": "₹15,000–₹45,000/month (govt. TN pay scale)",
+   "cost_inr": 40000,
+   "income_low": 15000,
+   "income_high": 45000,
+   "train_years": 4
+  },
+  "guardian_audio_ref": "audio/en/guardian/teacher.opus",
+  "source": "Typical ranges for planning. Not yet verified by our team.",
+  "last_verified": null,
+  "is_stretch": false,
+  "work": "Explain ideas, prepare lessons and help students learn in a school or learning centre.",
+  "note": "Needs strong subject knowledge and a long study path before the first salary.",
+  "alt": "career_010",
+  "verified": false
+ },
+ {
+  "id": "career_007",
+  "family": "software_tech",
+  "name": {
+   "en": "Software / Web Developer",
+   "ta": "மென்பொருள் / இணைய டெவலப்பர்"
+  },
+  "is_vocational": false,
+  "is_stem": true,
+  "has_stipend": false,
+  "time_to_income": 3,
+  "cost_range": "medium",
+  "tags": [
+   "computers",
+   "technology",
+   "logic",
+   "problem_solving",
+   "internet"
+  ],
+  "skills_needed": [
+   "logical_thinking",
+   "mathematics",
+   "english"
+  ],
+  "earn_while_learning": true,
+  "earn_block": {
+   "years_to_first_income": 3,
+   "self_employment": true,
+   "cost_of_training": "₹30,000–₹2,00,000 (free online options)",
+   "income_range": "₹20,000–₹1,00,000/month",
+   "cost_inr": 60000,
+   "income_low": 20000,
+   "income_high": 100000,
+   "train_years": 3
+  },
+  "guardian_audio_ref": "audio/en/guardian/software.opus",
+  "source": "Typical ranges for planning. Not yet verified by our team.",
+  "last_verified": null,
+  "is_stretch": true,
+  "work": "Build websites and apps by writing code, test them and fix problems.",
+  "note": "Needs a computer, steady internet and lots of practice.",
+  "alt": "career_003",
+  "verified": false
+ },
+ {
+  "id": "career_008",
+  "family": "civil_services",
+  "name": {
+   "en": "Government Civil Services (TNPSC / SSC)",
+   "ta": "அரசு சேவை (TNPSC / SSC)"
+  },
+  "is_vocational": false,
+  "is_stem": false,
+  "has_stipend": false,
+  "time_to_income": 4,
+  "cost_range": "low",
+  "tags": [
+   "public_service",
+   "stability",
+   "community",
+   "leadership"
+  ],
+  "skills_needed": [
+   "general_knowledge",
+   "mathematics",
+   "language_skills"
+  ],
+  "earn_while_learning": false,
+  "earn_block": {
+   "years_to_first_income": 4,
+   "self_employment": false,
+   "cost_of_training": "₹5,000–₹50,000 (coaching optional)",
+   "income_range": "₹25,000–₹60,000/month (TN govt. scale 2025)",
+   "cost_inr": 25000,
+   "income_low": 25000,
+   "income_high": 60000,
+   "train_years": 4
+  },
+  "guardian_audio_ref": "audio/en/guardian/civil_services.opus",
+  "source": "Typical ranges for planning. Not yet verified by our team.",
+  "last_verified": null,
+  "is_stretch": true,
+  "work": "Work for the government in offices and departments after clearing a competitive exam.",
+  "note": "Needs years of study, competition is high and results can take time.",
+  "alt": "career_006",
+  "verified": false
+ },
+ {
+  "id": "career_009",
+  "family": "beautician_wellness",
+  "name": {
+   "en": "Beauty & Wellness Professional",
+   "ta": "அழகு & ஆரோக்கியம் நிபுணர்"
+  },
+  "is_vocational": true,
+  "is_stem": false,
+  "has_stipend": false,
+  "time_to_income": 1,
+  "cost_range": "low",
+  "tags": [
+   "creativity",
+   "helping_people",
+   "art",
+   "hands_on"
+  ],
+  "skills_needed": [
+   "creativity",
+   "communication",
+   "hygiene"
+  ],
+  "earn_while_learning": true,
+  "earn_block": {
+   "years_to_first_income": 1,
+   "self_employment": true,
+   "cost_of_training": "₹3,000–₹15,000",
+   "income_range": "₹10,000–₹30,000/month",
+   "cost_inr": 9000,
+   "income_low": 10000,
+   "income_high": 30000,
+   "train_years": 0.5
+  },
+  "guardian_audio_ref": "audio/en/guardian/wellness.opus",
+  "source": "Typical ranges for planning. Not yet verified by our team.",
+  "last_verified": null,
+  "is_stretch": false,
+  "work": "Do hair, skin, makeup and care for customers in a salon or at home.",
+  "note": "Needs a gentle manner, hygiene and good communication.",
+  "alt": "career_002",
+  "verified": false
+ },
+ {
+  "id": "career_010",
+  "family": "media_journalism",
+  "name": {
+   "en": "Journalist / Content Creator",
+   "ta": "பத்திரிகையாளர் / உள்ளடக்க படைப்பாளர்"
+  },
+  "is_vocational": false,
+  "is_stem": false,
+  "has_stipend": false,
+  "time_to_income": 3,
+  "cost_range": "low",
+  "tags": [
+   "talking",
+   "writing",
+   "creativity",
+   "community",
+   "language"
+  ],
+  "skills_needed": [
+   "communication",
+   "curiosity",
+   "storytelling"
+  ],
+  "earn_while_learning": true,
+  "earn_block": {
+   "years_to_first_income": 3,
+   "self_employment": true,
+   "cost_of_training": "₹10,000–₹60,000 or free",
+   "income_range": "₹10,000–₹1,00,000/month",
+   "cost_inr": 30000,
+   "income_low": 10000,
+   "income_high": 100000,
+   "train_years": 3
+  },
+  "guardian_audio_ref": "audio/en/guardian/media.opus",
+  "source": "Typical ranges for planning. Not yet verified by our team.",
+  "last_verified": null,
+  "is_stretch": false,
+  "work": "Collect facts, write stories or make audio and video for newspapers, radio or online.",
+  "note": "Needs good language skills and the habit of checking facts.",
+  "alt": "career_006",
+  "verified": false
+ },
+ {
+  "id": "career_011",
+  "family": "solar_technician",
+  "name": {
+   "en": "Solar & Renewable Energy Technician"
+  },
+  "is_vocational": true,
+  "is_stem": true,
+  "has_stipend": false,
+  "time_to_income": 1,
+  "cost_range": "low",
+  "tags": [
+   "electricity",
+   "technical",
+   "outdoors",
+   "tools",
+   "fixing"
+  ],
+  "skills_needed": [
+   "hand_skills",
+   "precision",
+   "observation"
+  ],
+  "earn_while_learning": false,
+  "earn_block": {
+   "years_to_first_income": 1,
+   "stipend_available": false,
+   "stipend_schemes": [],
+   "self_employment": true,
+   "cost_of_training": "₹0–₹10,000 (many short courses are free)",
+   "income_range": "₹10,000–₹25,000/month (estimate)",
+   "cost_inr": 5000,
+   "income_low": 10000,
+   "income_high": 25000,
+   "train_years": 0.5
+  },
+  "source": "Typical ranges, estimate. Official info: skillindia.gov.in",
+  "last_verified": null,
+  "is_stretch": false,
+  "verified": false,
+  "work": "Install and repair solar panels and pumps on roofs and farms, test wiring and keep systems running.",
+  "note": "Needs work at heights and care with live wires.",
+  "alt": "career_027"
+ },
+ {
+  "id": "career_012",
+  "family": "auto_mechanic",
+  "name": {
+   "en": "Automobile & Two-wheeler Mechanic"
+  },
+  "is_vocational": true,
+  "is_stem": true,
+  "has_stipend": false,
+  "time_to_income": 2,
+  "cost_range": "low",
+  "tags": [
+   "machines",
+   "fixing",
+   "tools",
+   "technical"
+  ],
+  "skills_needed": [
+   "hand_skills",
+   "observation",
+   "physical_stamina"
+  ],
+  "earn_while_learning": false,
+  "earn_block": {
+   "years_to_first_income": 2,
+   "stipend_available": false,
+   "stipend_schemes": [],
+   "self_employment": true,
+   "cost_of_training": "₹0–₹10,000 (govt. ITI is low cost)",
+   "income_range": "₹10,000–₹30,000/month, more with your own garage (estimate)",
+   "cost_inr": 5000,
+   "income_low": 10000,
+   "income_high": 30000,
+   "train_years": 2
+  },
+  "source": "Typical ranges, estimate. Official info: dgt.gov.in",
+  "last_verified": null,
+  "is_stretch": false,
+  "verified": false,
+  "work": "Find faults in bikes, tractors and cars, service engines and brakes, and keep vehicles on the road.",
+  "note": "Needs patience with grease, noise and long standing hours.",
+  "alt": "career_027"
+ },
+ {
+  "id": "career_013",
+  "family": "mobile_repair",
+  "name": {
+   "en": "Mobile & Electronics Repair Technician"
+  },
+  "is_vocational": true,
+  "is_stem": true,
+  "has_stipend": false,
+  "time_to_income": 1,
+  "cost_range": "low",
+  "tags": [
+   "technical",
+   "fixing",
+   "computers",
+   "tools"
+  ],
+  "skills_needed": [
+   "precision",
+   "attention_to_detail",
+   "hand_skills"
+  ],
+  "earn_while_learning": false,
+  "earn_block": {
+   "years_to_first_income": 1,
+   "stipend_available": false,
+   "stipend_schemes": [],
+   "self_employment": true,
+   "cost_of_training": "₹5,000–₹25,000",
+   "income_range": "₹8,000–₹30,000/month (estimate)",
+   "cost_inr": 15000,
+   "income_low": 8000,
+   "income_high": 30000,
+   "train_years": 0.5
+  },
+  "source": "Typical ranges, estimate. Official info: skillindia.gov.in",
+  "last_verified": null,
+  "is_stretch": false,
+  "verified": false,
+  "work": "Repair phones, TVs and small electronics, change screens and batteries, and run a small repair counter.",
+  "note": "Needs very steady hands and patience with tiny parts.",
+  "alt": "career_003"
+ },
+ {
+  "id": "career_014",
+  "family": "welder",
+  "name": {
+   "en": "Welder & Fabricator"
+  },
+  "is_vocational": true,
+  "is_stem": false,
+  "has_stipend": true,
+  "time_to_income": 2,
+  "cost_range": "low",
+  "tags": [
+   "tools",
+   "machines",
+   "fixing",
+   "technical"
+  ],
+  "skills_needed": [
+   "physical_stamina",
+   "precision",
+   "hand_skills"
+  ],
+  "earn_while_learning": true,
+  "earn_block": {
+   "years_to_first_income": 2,
+   "stipend_available": true,
+   "stipend_schemes": [
+    "NAPS"
+   ],
+   "self_employment": true,
+   "cost_of_training": "₹0–₹10,000 (govt. ITI is low cost)",
+   "income_range": "₹12,000–₹40,000/month, more abroad (estimate)",
+   "cost_inr": 5000,
+   "income_low": 12000,
+   "income_high": 40000,
+   "train_years": 2
+  },
+  "source": "Typical ranges, estimate. Official info: dgt.gov.in",
+  "last_verified": null,
+  "is_stretch": false,
+  "verified": false,
+  "work": "Join and cut metal for gates, tanks, buildings and machines, read simple drawings and work safely with heat.",
+  "note": "Needs safety gear and comfort with heat and sparks.",
+  "alt": "career_012"
+ },
+ {
+  "id": "career_015",
+  "family": "dairy_entrepreneur",
+  "name": {
+   "en": "Dairy & Animal Care Entrepreneur"
+  },
+  "is_vocational": true,
+  "is_stem": false,
+  "has_stipend": false,
+  "time_to_income": 1,
+  "cost_range": "low",
+  "tags": [
+   "farming",
+   "nature",
+   "outdoors",
+   "business",
+   "care"
+  ],
+  "skills_needed": [
+   "observation",
+   "patience",
+   "physical_stamina"
+  ],
+  "earn_while_learning": false,
+  "earn_block": {
+   "years_to_first_income": 1,
+   "stipend_available": false,
+   "stipend_schemes": [],
+   "self_employment": true,
+   "cost_of_training": "₹0–₹15,000 (free KVK short courses)",
+   "income_range": "₹8,000–₹30,000/month (estimate, varies with herd size)",
+   "cost_inr": 10000,
+   "income_low": 8000,
+   "income_high": 30000,
+   "train_years": 0.2
+  },
+  "source": "Typical ranges, estimate. Official info: kvk.icar.gov.in",
+  "last_verified": null,
+  "is_stretch": false,
+  "verified": false,
+  "work": "Care for cattle and goats, sell milk, and learn animal feeding and first aid with training from your nearest farm science centre.",
+  "note": "Needs early mornings every day and steady care for animals.",
+  "alt": "career_001"
+ },
+ {
+  "id": "career_016",
+  "family": "defence_police",
+  "name": {
+   "en": "Armed Forces & Police Services"
+  },
+  "is_vocational": false,
+  "is_stem": false,
+  "has_stipend": true,
+  "time_to_income": 1,
+  "cost_range": "low",
+  "tags": [
+   "public_service",
+   "stability",
+   "outdoors"
+  ],
+  "skills_needed": [
+   "physical_stamina",
+   "observation",
+   "communication"
+  ],
+  "earn_while_learning": true,
+  "earn_block": {
+   "years_to_first_income": 1,
+   "stipend_available": true,
+   "stipend_schemes": [],
+   "self_employment": false,
+   "cost_of_training": "₹0 (paid training)",
+   "income_range": "Paid from the first month; check current pay on the official site",
+   "cost_inr": 0,
+   "income_low": 20000,
+   "income_high": 40000,
+   "train_years": 0.5
+  },
+  "source": "Typical ranges, estimate. Official info: joinindianarmy.nic.in",
+  "last_verified": null,
+  "is_stretch": false,
+  "verified": false,
+  "work": "Serve in the army, navy, air force or state police, with paid training and a fixed pay scale.",
+  "note": "Strict age limits, tough fitness tests and postings far from home.",
+  "alt": "career_008"
+ },
+ {
+  "id": "career_017",
+  "family": "bank_mitra",
+  "name": {
+   "en": "Bank Mitra & Village Digital Entrepreneur"
+  },
+  "is_vocational": true,
+  "is_stem": false,
+  "has_stipend": false,
+  "time_to_income": 1,
+  "cost_range": "low",
+  "tags": [
+   "business",
+   "money",
+   "community",
+   "computers"
+  ],
+  "skills_needed": [
+   "numeracy",
+   "communication",
+   "attention_to_detail"
+  ],
+  "earn_while_learning": false,
+  "earn_block": {
+   "years_to_first_income": 1,
+   "stipend_available": false,
+   "stipend_schemes": [],
+   "self_employment": true,
+   "cost_of_training": "₹5,000–₹30,000 (set-up cost)",
+   "income_range": "₹8,000–₹25,000/month from commissions (estimate)",
+   "cost_inr": 20000,
+   "income_low": 8000,
+   "income_high": 25000,
+   "train_years": 0.3
+  },
+  "source": "Typical ranges, estimate. Official info: csc.gov.in",
+  "last_verified": null,
+  "is_stretch": false,
+  "verified": false,
+  "work": "Run a village service point for banking, bill payments, certificates and online forms, helping neighbours with digital work.",
+  "note": "Needs trust, honest cash handling and a steady internet link.",
+  "alt": "career_030"
+ },
+ {
+  "id": "career_018",
+  "family": "pharmacy",
+  "name": {
+   "en": "Pharmacy Assistant / Pharmacist"
+  },
+  "is_vocational": true,
+  "is_stem": true,
+  "has_stipend": false,
+  "time_to_income": 2,
+  "cost_range": "medium",
+  "tags": [
+   "health",
+   "care",
+   "technical"
+  ],
+  "skills_needed": [
+   "attention_to_detail",
+   "patience",
+   "hygiene"
+  ],
+  "earn_while_learning": false,
+  "earn_block": {
+   "years_to_first_income": 2,
+   "stipend_available": false,
+   "stipend_schemes": [],
+   "self_employment": true,
+   "cost_of_training": "₹30,000–₹1,50,000 (D.Pharm)",
+   "income_range": "₹12,000–₹30,000/month (estimate)",
+   "cost_inr": 90000,
+   "income_low": 12000,
+   "income_high": 30000,
+   "train_years": 2
+  },
+  "source": "Typical ranges, estimate. Official info: pci.gov.in",
+  "last_verified": null,
+  "is_stretch": false,
+  "verified": false,
+  "work": "Dispense medicines under a pharmacist, read prescriptions, keep stock and advise on how to take medicines safely.",
+  "note": "Needs close attention to labels and doses. Mistakes can harm patients.",
+  "alt": "career_019"
+ },
+ {
+  "id": "career_019",
+  "family": "lab_technician",
+  "name": {
+   "en": "Medical Lab Technician"
+  },
+  "is_vocational": true,
+  "is_stem": true,
+  "has_stipend": false,
+  "time_to_income": 2,
+  "cost_range": "medium",
+  "tags": [
+   "health",
+   "care",
+   "technical"
+  ],
+  "skills_needed": [
+   "precision",
+   "hygiene",
+   "attention_to_detail"
+  ],
+  "earn_while_learning": false,
+  "earn_block": {
+   "years_to_first_income": 2,
+   "stipend_available": false,
+   "stipend_schemes": [],
+   "self_employment": true,
+   "cost_of_training": "₹20,000–₹1,00,000 (DMLT / B.Sc MLT)",
+   "income_range": "₹12,000–₹30,000/month (estimate)",
+   "cost_inr": 60000,
+   "income_low": 12000,
+   "income_high": 30000,
+   "train_years": 2
+  },
+  "source": "Typical ranges, estimate. Official info: nrhm.gov.in",
+  "last_verified": null,
+  "is_stretch": false,
+  "verified": false,
+  "work": "Collect samples, run blood and urine tests, and report results in hospital or clinic labs.",
+  "note": "Needs a steady stomach and strict cleanliness.",
+  "alt": "career_004"
+ },
+ {
+  "id": "career_020",
+  "family": "cook_hospitality",
+  "name": {
+   "en": "Cook & Hospitality Professional"
+  },
+  "is_vocational": true,
+  "is_stem": false,
+  "has_stipend": true,
+  "time_to_income": 1,
+  "cost_range": "low",
+  "tags": [
+   "business",
+   "creativity",
+   "care"
+  ],
+  "skills_needed": [
+   "hand_skills",
+   "hygiene",
+   "physical_stamina"
+  ],
+  "earn_while_learning": true,
+  "earn_block": {
+   "years_to_first_income": 1,
+   "stipend_available": true,
+   "stipend_schemes": [
+    "NAPS"
+   ],
+   "self_employment": true,
+   "cost_of_training": "₹0–₹40,000",
+   "income_range": "₹10,000–₹30,000/month (estimate)",
+   "cost_inr": 15000,
+   "income_low": 10000,
+   "income_high": 30000,
+   "train_years": 1
+  },
+  "source": "Typical ranges, estimate. Official info: dgt.gov.in",
+  "last_verified": null,
+  "is_stretch": false,
+  "verified": false,
+  "work": "Cook in hotels, canteens and catering, or start a home kitchen or food stall.",
+  "note": "Needs long shifts on your feet and strict food hygiene.",
+  "alt": "career_005"
+ },
+ {
+  "id": "career_021",
+  "family": "ecommerce_seller",
+  "name": {
+   "en": "Online Seller & Digital Marketer"
+  },
+  "is_vocational": false,
+  "is_stem": false,
+  "has_stipend": false,
+  "time_to_income": 1,
+  "cost_range": "low",
+  "tags": [
+   "business",
+   "internet",
+   "computers",
+   "money",
+   "creativity"
+  ],
+  "skills_needed": [
+   "communication",
+   "numeracy",
+   "creativity"
+  ],
+  "earn_while_learning": false,
+  "earn_block": {
+   "years_to_first_income": 1,
+   "stipend_available": false,
+   "stipend_schemes": [],
+   "self_employment": true,
+   "cost_of_training": "₹0–₹10,000",
+   "income_range": "₹5,000–₹40,000/month (very variable)",
+   "cost_inr": 3000,
+   "income_low": 5000,
+   "income_high": 40000,
+   "train_years": 0.3
+  },
+  "source": "Typical ranges, estimate. Official info: skillindia.gov.in",
+  "last_verified": null,
+  "is_stretch": false,
+  "verified": false,
+  "work": "Sell local products online, make simple posts and ads, handle orders and customers from your phone.",
+  "note": "Income is uncertain at the start and needs steady internet.",
+  "alt": "career_005"
+ },
+ {
+  "id": "career_022",
+  "family": "graphic_designer",
+  "name": {
+   "en": "Graphic Designer & Animator"
+  },
+  "is_vocational": false,
+  "is_stem": false,
+  "has_stipend": false,
+  "time_to_income": 2,
+  "cost_range": "medium",
+  "tags": [
+   "art",
+   "design",
+   "creativity",
+   "computers"
+  ],
+  "skills_needed": [
+   "creativity",
+   "attention_to_detail"
+  ],
+  "earn_while_learning": false,
+  "earn_block": {
+   "years_to_first_income": 2,
+   "stipend_available": false,
+   "stipend_schemes": [],
+   "self_employment": true,
+   "cost_of_training": "₹10,000–₹60,000 (many free tutorials)",
+   "income_range": "₹10,000–₹35,000/month (estimate)",
+   "cost_inr": 30000,
+   "income_low": 10000,
+   "income_high": 35000,
+   "train_years": 1
+  },
+  "source": "Typical ranges, estimate. Official info: swayam.gov.in",
+  "last_verified": null,
+  "is_stretch": false,
+  "verified": false,
+  "work": "Make posters, logos, social media designs and short animations for shops, schools and brands.",
+  "note": "Needs a computer and lots of practice. Freelance work takes time to build.",
+  "alt": "career_010"
+ },
+ {
+  "id": "career_023",
+  "family": "early_childhood",
+  "name": {
+   "en": "Early Childhood Educator (Pre-school)"
+  },
+  "is_vocational": true,
+  "is_stem": false,
+  "has_stipend": false,
+  "time_to_income": 2,
+  "cost_range": "low",
+  "tags": [
+   "teaching",
+   "helping_people",
+   "care",
+   "community"
+  ],
+  "skills_needed": [
+   "patience",
+   "communication",
+   "empathy"
+  ],
+  "earn_while_learning": false,
+  "earn_block": {
+   "years_to_first_income": 2,
+   "stipend_available": false,
+   "stipend_schemes": [],
+   "self_employment": true,
+   "cost_of_training": "₹5,000–₹40,000 (ECCE diploma)",
+   "income_range": "₹6,000–₹18,000/month (estimate)",
+   "cost_inr": 20000,
+   "income_low": 6000,
+   "income_high": 18000,
+   "train_years": 2
+  },
+  "source": "Typical ranges, estimate. Official info: ncert.nic.in",
+  "last_verified": null,
+  "is_stretch": false,
+  "verified": false,
+  "work": "Teach and care for small children through play, songs and stories in pre-schools and child care centres.",
+  "note": "Needs endless patience and a gentle voice.",
+  "alt": "career_006"
+ },
+ {
+  "id": "career_024",
+  "family": "artisan",
+  "name": {
+   "en": "Handloom & Handicraft Artisan"
+  },
+  "is_vocational": true,
+  "is_stem": false,
+  "has_stipend": true,
+  "time_to_income": 1,
+  "cost_range": "low",
+  "tags": [
+   "sewing",
+   "art",
+   "design",
+   "creativity",
+   "fashion"
+  ],
+  "skills_needed": [
+   "hand_skills",
+   "creativity",
+   "precision"
+  ],
+  "earn_while_learning": true,
+  "earn_block": {
+   "years_to_first_income": 1,
+   "stipend_available": true,
+   "stipend_schemes": [
+    "NAPS"
+   ],
+   "self_employment": true,
+   "cost_of_training": "₹0 (training support for registered artisans)",
+   "income_range": "₹8,000–₹30,000/month (estimate)",
+   "cost_inr": 0,
+   "income_low": 8000,
+   "income_high": 30000,
+   "train_years": 0.5
+  },
+  "source": "Typical ranges, estimate. Official info: pmvishwakarma.gov.in",
+  "last_verified": null,
+  "is_stretch": false,
+  "verified": false,
+  "work": "Weave, carve, pot or embroider traditional products and sell them locally, online or to exporters.",
+  "note": "Income depends on finding steady buyers. Training support needs age 18+.",
+  "alt": "career_002"
+ },
+ {
+  "id": "career_025",
+  "family": "civil_supervisor",
+  "name": {
+   "en": "Construction & Civil Site Supervisor"
+  },
+  "is_vocational": true,
+  "is_stem": true,
+  "has_stipend": false,
+  "time_to_income": 3,
+  "cost_range": "medium",
+  "tags": [
+   "tools",
+   "technical",
+   "outdoors",
+   "machines"
+  ],
+  "skills_needed": [
+   "mathematics",
+   "observation",
+   "communication"
+  ],
+  "earn_while_learning": false,
+  "earn_block": {
+   "years_to_first_income": 3,
+   "stipend_available": false,
+   "stipend_schemes": [],
+   "self_employment": true,
+   "cost_of_training": "₹10,000–₹60,000 (polytechnic is low cost)",
+   "income_range": "₹15,000–₹35,000/month (estimate)",
+   "cost_inr": 40000,
+   "income_low": 15000,
+   "income_high": 35000,
+   "train_years": 3
+  },
+  "source": "Typical ranges, estimate. Official info: aicte-india.org",
+  "last_verified": null,
+  "is_stretch": false,
+  "verified": false,
+  "work": "Read plans, supervise masons and workers, measure and check quality on building and road sites.",
+  "note": "Needs outdoor work in heat and responsibility for people's safety.",
+  "alt": "career_003"
+ },
+ {
+  "id": "career_026",
+  "family": "nursing",
+  "name": {
+   "en": "Nurse (GNM / B.Sc Nursing)"
+  },
+  "is_vocational": true,
+  "is_stem": true,
+  "has_stipend": false,
+  "time_to_income": 4,
+  "cost_range": "medium",
+  "tags": [
+   "health",
+   "care",
+   "helping_people"
+  ],
+  "skills_needed": [
+   "empathy",
+   "patience",
+   "hygiene"
+  ],
+  "earn_while_learning": false,
+  "earn_block": {
+   "years_to_first_income": 4,
+   "stipend_available": false,
+   "stipend_schemes": [],
+   "self_employment": false,
+   "cost_of_training": "₹50,000–₹3,00,000 (govt. colleges are cheaper)",
+   "income_range": "₹15,000–₹40,000/month (estimate)",
+   "cost_inr": 150000,
+   "income_low": 15000,
+   "income_high": 40000,
+   "train_years": 3.5
+  },
+  "source": "Typical ranges, estimate. Official info: indiannursingcouncil.org",
+  "last_verified": null,
+  "is_stretch": true,
+  "verified": false,
+  "work": "Care for patients in hospitals and health centres, give medicines and injections, and support doctors.",
+  "note": "Long shifts and emotional strain, but jobs are in high demand.",
+  "alt": "career_004"
+ },
+ {
+  "id": "career_027",
+  "family": "ev_technician",
+  "name": {
+   "en": "Electric Vehicle & Battery Technician"
+  },
+  "is_vocational": true,
+  "is_stem": true,
+  "has_stipend": true,
+  "time_to_income": 2,
+  "cost_range": "low",
+  "tags": [
+   "electricity",
+   "machines",
+   "technical",
+   "technology",
+   "fixing"
+  ],
+  "skills_needed": [
+   "precision",
+   "hand_skills",
+   "logical_thinking"
+  ],
+  "earn_while_learning": true,
+  "earn_block": {
+   "years_to_first_income": 2,
+   "stipend_available": true,
+   "stipend_schemes": [
+    "NAPS"
+   ],
+   "self_employment": true,
+   "cost_of_training": "₹0–₹20,000",
+   "income_range": "₹12,000–₹30,000/month (estimate)",
+   "cost_inr": 10000,
+   "income_low": 12000,
+   "income_high": 30000,
+   "train_years": 1
+  },
+  "source": "Typical ranges, estimate. Official info: dgt.gov.in",
+  "last_verified": null,
+  "is_stretch": false,
+  "verified": false,
+  "work": "Service electric two-wheelers, autos and chargers, test batteries and fix wiring faults. A fast-growing job.",
+  "note": "Needs electrical safety training and a habit of reading manuals.",
+  "alt": "career_003"
+ },
+ {
+  "id": "career_028",
+  "family": "drone_pilot",
+  "name": {
+   "en": "Agri-Drone Pilot (Remote Pilot)"
+  },
+  "is_vocational": true,
+  "is_stem": true,
+  "has_stipend": false,
+  "time_to_income": 1,
+  "cost_range": "medium",
+  "tags": [
+   "technology",
+   "computers",
+   "farming",
+   "outdoors",
+   "technical"
+  ],
+  "skills_needed": [
+   "precision",
+   "observation",
+   "logical_thinking"
+  ],
+  "earn_while_learning": false,
+  "earn_block": {
+   "years_to_first_income": 1,
+   "stipend_available": false,
+   "stipend_schemes": [],
+   "self_employment": true,
+   "cost_of_training": "₹30,000–₹80,000 (estimate, institute fees vary)",
+   "income_range": "₹15,000–₹40,000/month (estimate)",
+   "cost_inr": 55000,
+   "income_low": 15000,
+   "income_high": 40000,
+   "train_years": 0.2
+  },
+  "source": "Typical ranges, estimate. Official info: dgca.gov.in",
+  "last_verified": null,
+  "is_stretch": false,
+  "verified": false,
+  "work": "Fly licensed drones to spray crops and map land for farmers, a new and growing service.",
+  "note": "Needs a licence, a drone, and an eye for safety rules. Work is seasonal.",
+  "alt": "career_001"
+ },
+ {
+  "id": "career_029",
+  "family": "data_support",
+  "name": {
+   "en": "Data Entry & Customer Support Executive"
+  },
+  "is_vocational": false,
+  "is_stem": false,
+  "has_stipend": false,
+  "time_to_income": 1,
+  "cost_range": "low",
+  "tags": [
+   "computers",
+   "talking",
+   "language",
+   "internet"
+  ],
+  "skills_needed": [
+   "communication",
+   "attention_to_detail"
+  ],
+  "earn_while_learning": false,
+  "earn_block": {
+   "years_to_first_income": 1,
+   "stipend_available": false,
+   "stipend_schemes": [],
+   "self_employment": false,
+   "cost_of_training": "₹0–₹15,000",
+   "income_range": "₹8,000–₹20,000/month (estimate)",
+   "cost_inr": 5000,
+   "income_low": 8000,
+   "income_high": 20000,
+   "train_years": 0.3
+  },
+  "source": "Typical ranges, estimate. Official info: skillindia.gov.in",
+  "last_verified": null,
+  "is_stretch": false,
+  "verified": false,
+  "work": "Enter data, answer customer calls and chats, and handle simple back-office work for companies.",
+  "note": "Needs good typing, clear speech and patience with repeat questions.",
+  "alt": "career_017"
+ },
+ {
+  "id": "career_030",
+  "family": "accounts_assistant",
+  "name": {
+   "en": "Accounts Assistant (Tally / GST)"
+  },
+  "is_vocational": true,
+  "is_stem": false,
+  "has_stipend": false,
+  "time_to_income": 1,
+  "cost_range": "low",
+  "tags": [
+   "money",
+   "business",
+   "logic"
+  ],
+  "skills_needed": [
+   "numeracy",
+   "attention_to_detail",
+   "communication"
+  ],
+  "earn_while_learning": false,
+  "earn_block": {
+   "years_to_first_income": 1,
+   "stipend_available": false,
+   "stipend_schemes": [],
+   "self_employment": true,
+   "cost_of_training": "₹5,000–₹20,000",
+   "income_range": "₹10,000–₹25,000/month (estimate)",
+   "cost_inr": 10000,
+   "income_low": 10000,
+   "income_high": 25000,
+   "train_years": 0.5
+  },
+  "source": "Typical ranges, estimate. Official info: skillindia.gov.in",
+  "last_verified": null,
+  "is_stretch": false,
+  "verified": false,
+  "work": "Keep shop and small business accounts, file GST returns and handle bills using Tally or similar software.",
+  "note": "Needs careful, honest work with numbers.",
+  "alt": "career_005"
+ }
+]
