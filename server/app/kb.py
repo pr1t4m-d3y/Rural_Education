@@ -43,7 +43,7 @@ for l in lessons:
     DOCS.append(dict(id=l["id"], kind="lesson", title=cn, url=None, verified=None, text=f"{cn}. {l['text_content']}"))
 for l in listings:
     DOCS.append(dict(id=l["id"], kind="listing", title=l["title"], url=None, verified=None, text=f"{l['title']} {l['type']} in {l['district']}. Age {l['min_age']}+. {l['education']}. {l['description']} Demo listing."))
-STOP = set("much get gives give tell me about many a an the of to in for is are can i my me you your and or on with what how do does which who when where it be at as by from this that about".split())
+STOP = set("much get gives give tell me about many a an the of to in for is are can i my me you your and or on with what how do does which who when where it be at as by from this that about guide become steps step way need want".split())
 SYN = {"earn": "income salary pay", "cost": "cost fee fees", "stipend": "salary pay", "scholarship": "scholarship money support", "loan": "loan money bank", "job": "job work career", "apprentice": "apprenticeship apprentice", "free": "free fee cost"}
 def tok(t):
     out = []

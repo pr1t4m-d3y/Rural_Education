@@ -71,7 +71,7 @@ def ask(question, extra_ids=None, lang="en"):
         for i in extra_ids:
             d = next((x for x in kb.DOCS if x["id"] == i), None)
             if d and all(h[0]["id"] != i for h in hits): hits.insert(0, (d, 99.0))
-    if not hits or hits[0][1] < 5.0 or hits[0][0].get('coverage', 1) < 0.34:
+    if not hits or hits[0][1] < 5.0 or hits[0][0].get('coverage', 1) < 0.25:
         return dict(answer="I cannot verify this. Please check the official website or ask your teacher.", citations=[], mode="refused",
                     link="https://www.india.gov.in")
     top = hits[0][1]; hits = [h for h in hits if h[1] >= 0.6 * top][:3]
